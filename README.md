@@ -1,2 +1,2 @@
-# HW-GJ-24-BED
-Halloween Gam Jam 2024
+# Halloween-Game-Jam-2024-BED
+Halloween Game Jam 2024
