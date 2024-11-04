@@ -89,7 +89,7 @@ namespace SaturdaySimulator
                 // Debug.Log($"Landed");
             }
             // Started Falling (Was grounded previous state, but now isn't)
-            else if (wasGrounded && !OnGround && _velocity.y < MovementThreshold)
+            else if (wasGrounded && !OnGround && _velocity.y < 0.01f)
             {
                 // Leaving this blank allows the character to still keep his jumps (coyote time)
                 // Otherwise, you can remove them here
