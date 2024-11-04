@@ -1648,9 +1648,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0.73680556
-    width: 0.45234376
-    height: 0.375
+    y: 0
+    width: 1
+    height: 1
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -1990,11 +1990,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _movementInput: {x: 0, y: 0}
   _currentState: 0
-  _footstepSounds:
-  - {fileID: 8300000, guid: 7bff3e6ff1d2a46dca1fefc1738da6f9, type: 3}
-  - {fileID: 8300000, guid: 02a2036cdbdbb4caaaa780866d5ee1b0, type: 3}
-  _jumpSound: {fileID: 8300000, guid: 18b48e918f1004d63a4c3a1a78c7c2aa, type: 3}
-  _landSound: {fileID: 8300000, guid: b521deb878ebb4ed2a2a5e1e89f3c8aa, type: 3}
+  _footstepSound: {fileID: 11400000, guid: ccf95136b76024e929ed6348ef45a7fb, type: 2}
+  _jumpSound: {fileID: 11400000, guid: 11195708547be43378899b5f6f9e95b8, type: 2}
+  _landSound: {fileID: 11400000, guid: 48780f4cb87a04af99de55d857dbb169, type: 2}
   _moveActionRef: {fileID: -8606597729554442054, guid: d2502e6f840ec4be2bb8232eaebb91c3, type: 3}
   _jumpActionRef: {fileID: -8906029898462443338, guid: d2502e6f840ec4be2bb8232eaebb91c3, type: 3}
 --- !u!114 &1580783794

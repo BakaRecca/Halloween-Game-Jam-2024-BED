@@ -79,14 +79,17 @@ namespace SaturdaySimulator
         
             // Check and update state of OnGround
             OnGround = IsGrounded();
+
+            if (OnGround)
+                ResetJumps();
         
             // Landed (Was not grounded previous state, but now is)
-            if (!wasGrounded && OnGround)
+            if (!wasGrounded && OnGround && _body2D.linearVelocityY < 0.01f)
             {
-                ResetJumps();
+                // ResetJumps();
                 
                 Landed?.Invoke();
-                // Debug.Log($"Landed");
+                // Debug.Log($"Landed: wasGrounded: {wasGrounded}, OnGround: {OnGround}, velocity.y: {_body2D.linearVelocityY}");
             }
             // Started Falling (Was grounded previous state, but now isn't)
             else if (wasGrounded && !OnGround && _velocity.y < 0.01f)

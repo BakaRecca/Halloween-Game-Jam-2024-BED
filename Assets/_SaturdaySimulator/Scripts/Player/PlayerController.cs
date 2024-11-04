@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using Baka.Audio;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,9 +11,13 @@ namespace SaturdaySimulator
         [SerializeField] private PlayerState _currentState;
         
         [Header("Sound")]
-        [SerializeField] private AudioClip[] _footstepSounds;
-        [SerializeField] private AudioClip _jumpSound;
-        [SerializeField] private AudioClip _landSound;
+        // [SerializeField] private AudioClip[] _footstepSounds;
+        // [SerializeField] private AudioClip _jumpSound;
+        // [SerializeField] private AudioClip _landSound;
+        
+        [SerializeField] private AudioData _footstepSound;
+        [SerializeField] private AudioData _jumpSound;
+        [SerializeField] private AudioData _landSound;
         
         [Header("Input")]
         [SerializeField] private InputActionReference _moveActionRef;
@@ -51,10 +56,23 @@ namespace SaturdaySimulator
             _jumpAction.performed += OnJump;
             _jumpAction.canceled += OnJump;
 
-            _controller.Jumped += () => PlaySound(_jumpSound, RandomizedPitch(0.95f, 1.05f));
-            _controller.Landed += () => PlaySound(_landSound, RandomizedPitch(0.95f, 1.05f));
+            _controller.Jumped += OnJumped;
+            _controller.Landed += () => PlaySound(_landSound);
+            
+            // _controller.Jumped += () => AudioManager.PlaySound(_jumpSound, _audioSource);
+            // _controller.Landed += () => AudioManager.PlaySound(_landSound, _audioSource);
+            
+            // _controller.Jumped += () => PlaySound(_jumpSound, RandomizedPitch(0.95f, 1.05f));
+            // _controller.Landed += () => PlaySound(_landSound, RandomizedPitch(0.95f, 1.05f));
         }
-        
+
+        private void OnJumped()
+        {
+            _currentState = PlayerState.Jumping;
+            
+            PlaySound(_jumpSound);
+        }
+
         private void OnDisable()
         {
             _moveAction.Disable();
@@ -115,24 +133,40 @@ namespace SaturdaySimulator
         }
 
         private const float FootstepDelayInSeconds = 0.3f;
-        
-        private async void PlayFootstepAsync()
+        private float _footstepTimer = 0f;
+
+        private void PlayFootstepSound()
         {
-            float timer = FootstepDelayInSeconds / 2f;
+            _footstepTimer += Time.deltaTime;
             
-            while (_currentState == PlayerState.Moving)
+            if (_footstepTimer >= FootstepDelayInSeconds)
             {
-                await Task.Yield();
-
-                timer -= Time.deltaTime;
-
-                if (!(timer <= 0f))
-                    continue;
-                
-                PlaySound(RandomizeFootstepSound(), RandomizedPitch());
-                timer = FootstepDelayInSeconds;
+                _footstepTimer = 0f;
+                PlaySound(_footstepSound);
             }
         }
+        
+        // private async void PlayFootstepAsync()
+        // {
+        //     float timer = FootstepDelayInSeconds / 2f;
+        //     
+        //     while (_currentState == PlayerState.Moving)
+        //     {
+        //         await Task.Yield();
+        //
+        //         timer -= Time.deltaTime;
+        //
+        //         if (!(timer <= 0f))
+        //             continue;
+        //         
+        //         if (_currentState != PlayerState.Moving)
+        //             break;
+        //         
+        //         // PlaySound(RandomizeFootstepSound(), RandomizedPitch());
+        //         PlaySound(_footstepSound);
+        //         timer = FootstepDelayInSeconds;
+        //     }
+        // }
 
         private void CheckState()
         {
@@ -142,34 +176,41 @@ namespace SaturdaySimulator
                 _currentState = PlayerState.Jumping;
             else if (Mathf.Abs(_controller.Velocity.x) > 0.1f)
             {
-                _currentState = PlayerState.Moving;
-
                 if (previousState != PlayerState.Moving)
                 {
                     // Debug.Log($"Player starts moving");
-                    PlayFootstepAsync();
+                    // PlayFootstepAsync();
+                    _footstepTimer = 0f;
                 }
+                
+                _currentState = PlayerState.Moving;
+                PlayFootstepSound();
             }
             else
                 _currentState = PlayerState.Idle;
         }
 
-        private void PlaySound(AudioClip clip, float pitch = 1f)
+        private void PlaySound(AudioData audioData)
         {
-            _audioSource.clip = clip;
-            _audioSource.pitch = pitch;
-            _audioSource.Play();
+            AudioHelper.PlaySound(audioData, _audioSource);
         }
 
-        private AudioClip RandomizeFootstepSound()
-        {
-            var clip = _footstepSounds[Random.Range(0, _footstepSounds.Length)];
-            return clip;
-        }
-
-        private float RandomizedPitch(float min = 0.8f, float max = 1.2f)
-        {
-            return Random.Range(min, max);
-        }
+        // private void PlaySound(AudioClip clip, float pitch = 1f)
+        // {
+        //     _audioSource.clip = clip;
+        //     _audioSource.pitch = pitch;
+        //     _audioSource.Play();
+        // }
+        //
+        // private AudioClip RandomizeFootstepSound()
+        // {
+        //     var clip = _footstepSounds[Random.Range(0, _footstepSounds.Length)];
+        //     return clip;
+        // }
+        //
+        // private float RandomizedPitch(float min = 0.8f, float max = 1.2f)
+        // {
+        //     return Random.Range(min, max);
+        // }
     }
 }
