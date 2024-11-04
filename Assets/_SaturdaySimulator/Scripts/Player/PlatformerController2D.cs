@@ -18,6 +18,7 @@ namespace SaturdaySimulator
         [SerializeField] private float _decelerateTime = 0.15f; // How fast we will reach 0 speed
     
         [SerializeField] private Vector2 _velocity;     // Our current velocity
+        public Vector2 CurrentVelocity => _velocity;
     
         [Header("Jump")]
         [SerializeField] private int _maxJumps = 2;                 // Max amount of jumps
@@ -31,7 +32,7 @@ namespace SaturdaySimulator
         public event Action Jumped;     // Invokes when jumped
         public event Action Landed;     // Invokes when landed
 
-        private const float MovementThreshold = 0.001f;  // Threshold for minimum movement
+        public const float MovementThreshold = 0.001f;  // Threshold for minimum movement
 
         private Transform _transform;         // Cached reference to our Transform component
         private Rigidbody2D _body2D;          // Reference to our physics body
@@ -92,7 +93,7 @@ namespace SaturdaySimulator
                 // Debug.Log($"Landed: wasGrounded: {wasGrounded}, OnGround: {OnGround}, velocity.y: {_body2D.linearVelocityY}");
             }
             // Started Falling (Was grounded previous state, but now isn't)
-            else if (wasGrounded && !OnGround && _velocity.y < 0.01f)
+            else if (wasGrounded && !OnGround && _body2D.linearVelocityY < 0.01f)
             {
                 // Leaving this blank allows the character to still keep his jumps (coyote time)
                 // Otherwise, you can remove them here

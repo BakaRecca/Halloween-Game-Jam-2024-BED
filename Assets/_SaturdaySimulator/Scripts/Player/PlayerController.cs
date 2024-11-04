@@ -101,19 +101,17 @@ namespace SaturdaySimulator
                 {
                     Debug.Log($"Entered {PlayerState.Jumping}");
                     PlayAnimation(JumpAnim);
-                    // _animator.speed = 1.0f;
                 }
                     
                 return PlayerState.Jumping;
             }
 
-            if (Mathf.Abs(_controller.Velocity.x) > 0.1f)
+            if (Mathf.Abs(_controller.CurrentVelocity.x) > PlatformerController2D.MovementThreshold)
             {
                 if (_currentState != PlayerState.Run) // Enter
                 {
-                    Debug.Log($"Entered {PlayerState.Run}");
+                    Debug.Log($"Entered {PlayerState.Run}, speed: {Mathf.Abs(_controller.CurrentVelocity.x)}");
                     PlayAnimation(RunAnim);
-                    // _animator.speed = 2f;
                     _footstepTimer = 0f;
                 }
                 
@@ -122,9 +120,8 @@ namespace SaturdaySimulator
 
             if (_currentState != PlayerState.Idle) // Enter
             {
-                Debug.Log($"Entered {PlayerState.Idle}");
+                Debug.Log($"Entered {PlayerState.Idle}, speed: {Mathf.Abs(_controller.CurrentVelocity.x)}");
                 PlayAnimation(IdleAnim);
-                // _animator.speed = 1.0f;
             }
             
             return PlayerState.Idle;
@@ -203,7 +200,7 @@ namespace SaturdaySimulator
             if (_footstepTimer >= FootstepDelayInSeconds)
             {
                 _footstepTimer = 0f;
-                PlayFootstepSound();
+                // PlayFootstepSound();
             }
         }
         
