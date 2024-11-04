@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 664d4b84199b74df0a6213b7e6175b6c
+guid: 47599ce1c54914cbf94c72cad9a2b5ab
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6386095209852339038
-    second: Box-Test-16x16_0
+      213: 8665940255967717108
+    second: mockup1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,9 +46,9 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 1
@@ -139,13 +139,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Box-Test-16x16_0
+      name: Closet_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 16
-        height: 16
+        x: 15
+        y: 15
+        width: 50
+        height: 98
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2ac7deadd380067a0800000000000000
-      internalID: -6386095209852339038
+      spriteID: 1cac5ecc02348aa70800000000000000
+      internalID: 8838388076870224577
       vertices: []
       indices: 
       edges: []
@@ -164,7 +164,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -174,7 +174,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Box-Test-16x16_0: -6386095209852339038
+      Closet_0: 8838388076870224577
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

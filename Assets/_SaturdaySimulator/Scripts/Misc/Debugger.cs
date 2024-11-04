@@ -6,10 +6,19 @@ namespace SaturdaySimulator
 {
     public class Debugger : MonoBehaviour
     {
+        private static Debugger _instance;
+        
         [SerializeField] private InputActionReference _reloadAction;
 
         private void Awake()
         {
+            if (_instance == null)
+                _instance = this;
+            else
+                Destroy(gameObject);
+            
+            DontDestroyOnLoad(gameObject);
+            
             _reloadAction.ToInputAction().Enable();
             _reloadAction.ToInputAction().performed += _ => ReloadScene();
         }

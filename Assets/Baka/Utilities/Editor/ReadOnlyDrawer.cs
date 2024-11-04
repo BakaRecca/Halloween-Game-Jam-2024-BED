@@ -27,6 +27,9 @@ namespace Baka.Utilities.Editor
                 case SerializedPropertyType.Vector2:
                     valueStr = prop.vector2Value.ToString();
                     break;
+                case SerializedPropertyType.Enum:
+                    valueStr = prop.enumNames[prop.enumValueIndex];
+                    break;
                 case SerializedPropertyType.ObjectReference:
                     valueStr = prop?.objectReferenceValue ? prop.objectReferenceValue.ToString() : "null";
                     break;

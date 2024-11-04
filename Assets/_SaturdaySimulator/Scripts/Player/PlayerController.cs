@@ -1,5 +1,5 @@
-using System.Threading.Tasks;
 using Baka.Audio;
+using Baka.Utilities;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,14 +7,9 @@ namespace SaturdaySimulator
 {
     public class PlayerController : MonoBehaviour
     {
-        [SerializeField] private Vector2 _movementInput;
-        [SerializeField] private PlayerState _currentState;
+        #region Variables
         
         [Header("Sound")]
-        // [SerializeField] private AudioClip[] _footstepSounds;
-        // [SerializeField] private AudioClip _jumpSound;
-        // [SerializeField] private AudioClip _landSound;
-        
         [SerializeField] private AudioData _footstepSound;
         [SerializeField] private AudioData _jumpSound;
         [SerializeField] private AudioData _landSound;
@@ -28,23 +23,37 @@ namespace SaturdaySimulator
         
         private PlatformerController2D _controller;
         private AudioSource _audioSource;
+        
+        private Animator _animator;
+        
+        public readonly int IdleAnim = Animator.StringToHash("Idle");
+        public readonly int RunAnim = Animator.StringToHash("Run");
+        public readonly int JumpAnim = Animator.StringToHash("Jump");
+        
+        [SerializeField, ReadOnly] private Vector2 _movementInput;
+        [SerializeField, ReadOnly] private PlayerState _currentState;
 
         private enum PlayerState
         {
             Idle,
-            Moving,
+            Run,
             Jumping
         }
+        
+        #endregion
+
+        #region Unity Event Functions
 
         private void Awake()
         {
             _controller = GetComponent<PlatformerController2D>();
+            _animator = GetComponentInChildren<Animator>();
             _audioSource = GetComponent<AudioSource>();
 
             _moveAction = _moveActionRef.ToInputAction();
             _jumpAction = _jumpActionRef.ToInputAction();
         }
-
+        
         private void OnEnable()
         {
             _moveAction.Enable();
@@ -58,19 +67,6 @@ namespace SaturdaySimulator
 
             _controller.Jumped += OnJumped;
             _controller.Landed += () => PlaySound(_landSound);
-            
-            // _controller.Jumped += () => AudioManager.PlaySound(_jumpSound, _audioSource);
-            // _controller.Landed += () => AudioManager.PlaySound(_landSound, _audioSource);
-            
-            // _controller.Jumped += () => PlaySound(_jumpSound, RandomizedPitch(0.95f, 1.05f));
-            // _controller.Landed += () => PlaySound(_landSound, RandomizedPitch(0.95f, 1.05f));
-        }
-
-        private void OnJumped()
-        {
-            _currentState = PlayerState.Jumping;
-            
-            PlaySound(_jumpSound);
         }
 
         private void OnDisable()
@@ -84,7 +80,80 @@ namespace SaturdaySimulator
             _jumpAction.performed -= OnJump;
             _jumpAction.canceled -= OnJump;
         }
+        
+        private void Update()
+        {
+            _currentState = GetState();
+            UpdateState();
+            
+            _controller.SetDirectionX((int)_movementInput.x);
+        }
+        
+        #endregion
 
+        #region Logic
+        
+        private PlayerState GetState()
+        {
+            if (!_controller.OnGround)
+            {
+                if (_currentState != PlayerState.Jumping) // Enter
+                {
+                    Debug.Log($"Entered {PlayerState.Jumping}");
+                    PlayAnimation(JumpAnim);
+                    // _animator.speed = 1.0f;
+                }
+                    
+                return PlayerState.Jumping;
+            }
+
+            if (Mathf.Abs(_controller.Velocity.x) > 0.1f)
+            {
+                if (_currentState != PlayerState.Run) // Enter
+                {
+                    Debug.Log($"Entered {PlayerState.Run}");
+                    PlayAnimation(RunAnim);
+                    // _animator.speed = 2f;
+                    _footstepTimer = 0f;
+                }
+                
+                return PlayerState.Run;
+            }
+
+            if (_currentState != PlayerState.Idle) // Enter
+            {
+                Debug.Log($"Entered {PlayerState.Idle}");
+                PlayAnimation(IdleAnim);
+                // _animator.speed = 1.0f;
+            }
+            
+            return PlayerState.Idle;
+        }
+
+        private void UpdateState()
+        {
+            switch (_currentState)
+            {
+                case PlayerState.Idle:
+                    break;
+                case PlayerState.Run:
+                    // UpdateFootsteps();
+                    break;
+                case PlayerState.Jumping:
+                    break;
+            }
+        }
+
+        #endregion
+
+        #region Animation
+
+        private void PlayAnimation(int stateHashName) => _animator.CrossFade(stateHashName, 0, 0);
+
+        #endregion
+        
+        #region Input
+        
         private void OnMove(InputAction.CallbackContext ctx)
         {
             if (ctx.performed)
@@ -97,8 +166,6 @@ namespace SaturdaySimulator
                 _movementInput.x = 0f;
                 // Debug.Log($"Move Canceled: {ctx.ReadValue<Vector2>()}");
             }
-
-            // _movementInput.x = ctx.ReadValue<Vector2>().x;
         }
 
         private void OnJump(InputAction.CallbackContext ctx)
@@ -114,103 +181,36 @@ namespace SaturdaySimulator
                 // Debug.Log($"Jump Canceled: {ctx.ReadValueAsButton()}");
             }
         }
-
-        private void Update()
+        
+        private void OnJumped()
         {
-            CheckState();
+            _currentState = PlayerState.Jumping;
             
-            switch (_currentState)
-            {
-                case PlayerState.Idle:
-                    break;
-                case PlayerState.Moving:
-                    break;
-                case PlayerState.Jumping:
-                    break;
-            }
-            
-            _controller.SetDirectionX((int)_movementInput.x);
+            PlaySound(_jumpSound);
         }
+        
+        #endregion
 
-        private const float FootstepDelayInSeconds = 0.3f;
-        private float _footstepTimer = 0f;
+        #region Sound
+        
+        private const float FootstepDelayInSeconds = 0.2f;
+        private float _footstepTimer;
 
-        private void PlayFootstepSound()
+        private void UpdateFootsteps()
         {
             _footstepTimer += Time.deltaTime;
             
             if (_footstepTimer >= FootstepDelayInSeconds)
             {
                 _footstepTimer = 0f;
-                PlaySound(_footstepSound);
+                PlayFootstepSound();
             }
         }
         
-        // private async void PlayFootstepAsync()
-        // {
-        //     float timer = FootstepDelayInSeconds / 2f;
-        //     
-        //     while (_currentState == PlayerState.Moving)
-        //     {
-        //         await Task.Yield();
-        //
-        //         timer -= Time.deltaTime;
-        //
-        //         if (!(timer <= 0f))
-        //             continue;
-        //         
-        //         if (_currentState != PlayerState.Moving)
-        //             break;
-        //         
-        //         // PlaySound(RandomizeFootstepSound(), RandomizedPitch());
-        //         PlaySound(_footstepSound);
-        //         timer = FootstepDelayInSeconds;
-        //     }
-        // }
+        public void PlayFootstepSound() => PlaySound(_footstepSound);
+        
+        private void PlaySound(AudioData audioData) => AudioHelper.PlaySound(audioData, _audioSource);
 
-        private void CheckState()
-        {
-            PlayerState previousState = _currentState;
-            
-            if (!_controller.OnGround)
-                _currentState = PlayerState.Jumping;
-            else if (Mathf.Abs(_controller.Velocity.x) > 0.1f)
-            {
-                if (previousState != PlayerState.Moving)
-                {
-                    // Debug.Log($"Player starts moving");
-                    // PlayFootstepAsync();
-                    _footstepTimer = 0f;
-                }
-                
-                _currentState = PlayerState.Moving;
-                PlayFootstepSound();
-            }
-            else
-                _currentState = PlayerState.Idle;
-        }
-
-        private void PlaySound(AudioData audioData)
-        {
-            AudioHelper.PlaySound(audioData, _audioSource);
-        }
-
-        // private void PlaySound(AudioClip clip, float pitch = 1f)
-        // {
-        //     _audioSource.clip = clip;
-        //     _audioSource.pitch = pitch;
-        //     _audioSource.Play();
-        // }
-        //
-        // private AudioClip RandomizeFootstepSound()
-        // {
-        //     var clip = _footstepSounds[Random.Range(0, _footstepSounds.Length)];
-        //     return clip;
-        // }
-        //
-        // private float RandomizedPitch(float min = 0.8f, float max = 1.2f)
-        // {
-        //     return Random.Range(min, max);
-        // }
+        #endregion
     }
 }

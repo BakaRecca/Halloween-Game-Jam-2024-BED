@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -14,8 +13,7 @@ namespace SaturdaySimulator
 
         private void Awake()
         {
-            // _coins = new List<Item>();
-            _coins = new List<Item>(transform.GetComponentsInChildren<Item>());// transform.GetComponentsInChildren<Item>();
+            _coins = new List<Item>(transform.GetComponentsInChildren<Item>());
 
             foreach (var coin in _coins.ToList())
             {
@@ -33,13 +31,12 @@ namespace SaturdaySimulator
 
         private void Randomize()
         {
-            // _coins.so
-            List<int> integerList = GenerateIntegerList(0, _coins.Count-1);
-            ShuffleList(integerList);
+            List<int> indexList = GenerateIntegerList(0, _coins.Count-1);
+            ShuffleList(indexList);
 
             for (int i = 0; i < _amountOfCoins; i++)
             {
-                _coins[integerList[i]].gameObject.SetActive(true);
+                _coins[indexList[i]].gameObject.SetActive(true);
             }
         }
         
@@ -57,7 +54,7 @@ namespace SaturdaySimulator
         {
             for (int i = list.Count - 1; i > 0; i--)
             {
-                int j = UnityEngine.Random.Range(0, i + 1);
+                int j = Random.Range(0, i + 1);
                 int temp = list[i];
                 list[i] = list[j];
                 list[j] = temp;
