@@ -1,0 +1,18 @@
+{
+    "name": "Baka.Utilities.Editor",
+    "rootNamespace": "Baka.Utilities.Editor",
+    "references": [
+        "GUID:f4863c7b4fb7c4697a6abe4851b532ef"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
