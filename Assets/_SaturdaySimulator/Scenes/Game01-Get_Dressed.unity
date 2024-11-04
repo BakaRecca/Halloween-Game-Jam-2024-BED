@@ -2645,9 +2645,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0
-    width: 1
-    height: 1
+    y: 0.13611111
+    width: 0.1953125
+    height: 0.125
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -3753,7 +3753,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _coins: []
-  _amountOfCoins: 3
+  _amountOfCoins: 8
 --- !u!1001 &1880581212
 PrefabInstance:
   m_ObjectHideFlags: 0
