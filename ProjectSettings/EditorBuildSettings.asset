@@ -9,5 +9,5 @@ EditorBuildSettings:
     path: Assets/_SaturdaySimulator/Scenes/Main.unity
     guid: 03bb5e230464e4a7494d813d9a1c0c5c
   m_configObjects:
-    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: d2502e6f840ec4be2bb8232eaebb91c3, type: 3}
   m_UseUCBPForAssetBundles: 0

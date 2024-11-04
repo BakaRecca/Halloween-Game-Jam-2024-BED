@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,16 +6,23 @@ namespace SaturdaySimulator
 {
     public class PlayerController : MonoBehaviour
     {
-        // [SerializeField] private PlatformerController2D _controller;
-        private CharacterController2D _controller;
-        
         [SerializeField] private Vector2 _movementInput;
-
         [SerializeField] private PlayerState _currentState;
         
+        [Header("Sound")]
+        [SerializeField] private AudioClip[] _footstepSounds;
+        [SerializeField] private AudioClip _jumpSound;
+        [SerializeField] private AudioClip _landSound;
+        
         [Header("Input")]
-        [SerializeField] private InputActionReference _moveAction;
-        [SerializeField] private InputActionReference _jumpAction;
+        [SerializeField] private InputActionReference _moveActionRef;
+        [SerializeField] private InputActionReference _jumpActionRef;
+        
+        private InputAction _moveAction;
+        private InputAction _jumpAction;
+        
+        private PlatformerController2D _controller;
+        private AudioSource _audioSource;
 
         private enum PlayerState
         {
@@ -25,37 +33,38 @@ namespace SaturdaySimulator
 
         private void Awake()
         {
-            _controller = GetComponent<CharacterController2D>();
+            _controller = GetComponent<PlatformerController2D>();
+            _audioSource = GetComponent<AudioSource>();
+
+            _moveAction = _moveActionRef.ToInputAction();
+            _jumpAction = _jumpActionRef.ToInputAction();
         }
 
         private void OnEnable()
         {
-            _moveAction.ToInputAction().Enable();
-            _jumpAction.ToInputAction().Enable();
+            _moveAction.Enable();
+            _jumpAction.Enable();
             
-            // _moveAction.action.performed += OnMove;
-            // _moveAction.action.canceled += OnMove;
+            _moveAction.performed += OnMove;
+            _moveAction.canceled += OnMove;
             
-            _moveAction.ToInputAction().performed += OnMove;
-            _moveAction.ToInputAction().canceled += OnMove;
-            
-            // _jumpAction.action.performed += OnJump;
-            // _jumpAction.action.canceled += OnJump;
-            
-            _jumpAction.ToInputAction().performed += OnJump;
-            _jumpAction.ToInputAction().canceled += OnJump;
+            _jumpAction.performed += OnJump;
+            _jumpAction.canceled += OnJump;
+
+            _controller.Jumped += () => PlaySound(_jumpSound, RandomizedPitch(0.95f, 1.05f));
+            _controller.Landed += () => PlaySound(_landSound, RandomizedPitch(0.95f, 1.05f));
         }
         
         private void OnDisable()
         {
-            _moveAction.ToInputAction().Disable();
-            _jumpAction.ToInputAction().Disable();
+            _moveAction.Disable();
+            _jumpAction.Disable();
             
-            _moveAction.action.performed -= OnMove;
-            _moveAction.action.canceled -= OnMove;
+            _moveAction.performed -= OnMove;
+            _moveAction.canceled -= OnMove;
             
-            _jumpAction.action.performed -= OnJump;
-            _jumpAction.action.canceled -= OnJump;
+            _jumpAction.performed -= OnJump;
+            _jumpAction.canceled -= OnJump;
         }
 
         private void OnMove(InputAction.CallbackContext ctx)
@@ -90,6 +99,8 @@ namespace SaturdaySimulator
 
         private void Update()
         {
+            CheckState();
+            
             switch (_currentState)
             {
                 case PlayerState.Idle:
@@ -103,9 +114,62 @@ namespace SaturdaySimulator
             _controller.SetDirectionX((int)_movementInput.x);
         }
 
-        // private void FixedUpdate()
-        // {
-        //     // _controller.HorizontalMovement(_movementInput.x);
-        // }
+        private const float FootstepDelayInSeconds = 0.3f;
+        
+        private async void PlayFootstepAsync()
+        {
+            float timer = FootstepDelayInSeconds / 2f;
+            
+            while (_currentState == PlayerState.Moving)
+            {
+                await Task.Yield();
+
+                timer -= Time.deltaTime;
+
+                if (!(timer <= 0f))
+                    continue;
+                
+                PlaySound(RandomizeFootstepSound(), RandomizedPitch());
+                timer = FootstepDelayInSeconds;
+            }
+        }
+
+        private void CheckState()
+        {
+            PlayerState previousState = _currentState;
+            
+            if (!_controller.OnGround)
+                _currentState = PlayerState.Jumping;
+            else if (Mathf.Abs(_controller.Velocity.x) > 0.1f)
+            {
+                _currentState = PlayerState.Moving;
+
+                if (previousState != PlayerState.Moving)
+                {
+                    // Debug.Log($"Player starts moving");
+                    PlayFootstepAsync();
+                }
+            }
+            else
+                _currentState = PlayerState.Idle;
+        }
+
+        private void PlaySound(AudioClip clip, float pitch = 1f)
+        {
+            _audioSource.clip = clip;
+            _audioSource.pitch = pitch;
+            _audioSource.Play();
+        }
+
+        private AudioClip RandomizeFootstepSound()
+        {
+            var clip = _footstepSounds[Random.Range(0, _footstepSounds.Length)];
+            return clip;
+        }
+
+        private float RandomizedPitch(float min = 0.8f, float max = 1.2f)
+        {
+            return Random.Range(min, max);
+        }
     }
 }
