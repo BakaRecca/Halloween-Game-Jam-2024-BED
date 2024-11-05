@@ -1,4 +1,5 @@
 using System;
+using Baka.Utilities;
 using UnityEngine;
 
 namespace SaturdaySimulator
@@ -29,6 +30,9 @@ namespace SaturdaySimulator
         [SerializeField] private float _groundCheckDistance = 0.1f; // Physics Cast distance amount
         [SerializeField] private float _coyoteTime = 0.2f;
     
+        public LayerMask GroundMask => _groundMask;
+        public float GroundCheckDistance => _groundCheckDistance;
+        
         public event Action Jumped;     // Invokes when jumped
         public event Action Landed;     // Invokes when landed
 
@@ -36,10 +40,11 @@ namespace SaturdaySimulator
 
         private Transform _transform;         // Cached reference to our Transform component
         private Rigidbody2D _body2D;          // Reference to our physics body
-        private BoxCollider2D _boxCollider2D; // Reference to our BoxCollider2D
-    
+
+        public BoxCollider2D Collider2D { get; private set; }
+
         private int _currentJumps;              // How many times we jumped before touching ground
-        [SerializeField] private float _fallTime;
+        [SerializeField, ReadOnly] private float _fallTime;
     
         public bool OnGround { get; private set; } // Our flag to know if we're grounded
 
@@ -63,7 +68,7 @@ namespace SaturdaySimulator
             // Assign all our references
             _transform = GetComponent<Transform>();
             _body2D = GetComponent<Rigidbody2D>();
-            _boxCollider2D = GetComponent<BoxCollider2D>();
+            Collider2D = GetComponent<BoxCollider2D>();
         
             CalculatePhysics();     // Calculate our initial physics variables
         }
@@ -233,7 +238,7 @@ namespace SaturdaySimulator
         private bool IsGrounded()
         {
             // Check for ground with a boxcast
-            return Physics2D.BoxCast(_boxCollider2D.bounds.center, _boxCollider2D.size, 0f, Vector2.down, _groundCheckDistance, _groundMask);
+            return Physics2D.BoxCast(Collider2D.bounds.center, Collider2D.size, 0f, Vector2.down, _groundCheckDistance, _groundMask);
         }
 
         private void GravityAdjust()

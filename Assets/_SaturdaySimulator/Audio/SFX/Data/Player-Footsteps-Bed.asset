@@ -19,5 +19,5 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 8671b82d98b4744eb847db36d3db2a67, type: 3}
   - {fileID: 8300000, guid: 3661b4dd422dc4e5eae51d025434b102, type: 3}
   volume: 0.5
-  randomizePitch: 1
+  randomizePitch: 0
   pitch: 1

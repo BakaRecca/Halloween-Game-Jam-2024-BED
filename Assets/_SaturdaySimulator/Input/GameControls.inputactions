@@ -39,7 +39,7 @@
                     "id": "5c9ea166-895e-4269-8c19-2e81a3697f2f",
                     "path": "<Gamepad>/leftStick",
                     "interactions": "",
-                    "processors": "",
+                    "processors": "StickDeadzone",
                     "groups": ";Gamepad",
                     "action": "Move",
                     "isComposite": false,
