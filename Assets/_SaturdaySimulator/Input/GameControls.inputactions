@@ -190,6 +190,17 @@
                 },
                 {
                     "name": "",
+                    "id": "9046cbd9-4836-46a6-9cff-5b73ec9aca84",
+                    "path": "<Gamepad>/buttonEast",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "183be977-b6d5-445a-a766-1175897a26e7",
                     "path": "<Gamepad>/buttonEast",
                     "interactions": "",

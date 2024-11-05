@@ -155,7 +155,10 @@ namespace SaturdaySimulator
         {
             if (ctx.performed)
             {
-                _movementInput.x = Mathf.Sign(ctx.ReadValue<Vector2>().x);
+                _movementInput.x = ctx.ReadValue<Vector2>().x;
+
+                if (_movementInput.x != 0)
+                    _movementInput.x = Mathf.Sign(_movementInput.x);
                 // Debug.Log($"Move Performed: {ctx.ReadValue<Vector2>()}");
             }
             else if (ctx.canceled)
