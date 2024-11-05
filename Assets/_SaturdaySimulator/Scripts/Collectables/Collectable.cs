@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace SaturdaySimulator
 {
+    [SelectionBase]
     public class Collectable : MonoBehaviour
     {
         [SerializeField] private AudioData _collectSound;  // Reference to our collect sound effect

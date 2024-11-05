@@ -1,4 +1,3 @@
-using System;
 using Baka.Audio;
 using Baka.Utilities;
 using UnityEngine;
@@ -6,6 +5,7 @@ using UnityEngine.InputSystem;
 
 namespace SaturdaySimulator
 {
+    [SelectionBase]
     public class PlayerController : MonoBehaviour
     {
         #region Variables
@@ -21,7 +21,6 @@ namespace SaturdaySimulator
         private InputAction _jumpAction;
         
         private PlatformerController2D _controller;
-        private AudioSource _audioSource;
         private AudioSource[] _audioSources;
         private Animator _animator;
         private FootstepController _footstepController;
@@ -50,18 +49,24 @@ namespace SaturdaySimulator
         {
             _controller = GetComponent<PlatformerController2D>();
             _animator = GetComponentInChildren<Animator>();
-            _audioSource = GetComponent<AudioSource>();
             _footstepController = GetComponentInChildren<FootstepController>();
 
             _moveAction = _moveActionRef.ToInputAction();
             _jumpAction = _jumpActionRef.ToInputAction();
 
             SetupAudio();
+            
+            GameManager.Instance.StateChanged += OnGameStateChanged;
         }
 
         private void Start()
         {
             _footstepController.SetAudioSources(_audioSources);
+        }
+
+        private void OnDestroy()
+        {
+            GameManager.Instance.StateChanged -= OnGameStateChanged;
         }
 
         private void OnEnable()
@@ -77,8 +82,12 @@ namespace SaturdaySimulator
 
             _controller.Jumped += OnJumped;
             _controller.Landed += OnLanded;
-
-            GameManager.Instance.StateChanged += OnGameStateChanged;
+            
+            _controller.enabled = true;
+            if (_controller.Collider2D != null)
+                _controller.Collider2D.enabled = true;
+            if (_controller.Body2D != null)
+                _controller.Body2D.simulated = true;
         }
 
         private void OnDisable()
@@ -95,7 +104,9 @@ namespace SaturdaySimulator
             _controller.Jumped -= OnJumped;
             _controller.Landed -= OnLanded;
             
-            GameManager.Instance.StateChanged -= OnGameStateChanged;
+            _controller.enabled = false;
+            _controller.Collider2D.enabled = false;
+            _controller.Body2D.simulated = false;
         }
         
         private void Update()
@@ -163,15 +174,11 @@ namespace SaturdaySimulator
         {
             if (gameState != GameManager.GameState.Playing)
             {
-                _controller.enabled = false;
-                _controller.Collider2D.enabled = false;
-                _controller.Body2D.simulated = false;
+                OnDisable();
             }
             else
             {
-                _controller.enabled = true;
-                _controller.Collider2D.enabled = true;
-                _controller.Body2D.simulated = true;
+                OnEnable();
             }
         }
 

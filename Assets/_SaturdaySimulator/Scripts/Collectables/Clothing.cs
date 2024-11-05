@@ -2,6 +2,7 @@ using UnityEngine;
 
 namespace SaturdaySimulator
 {
+    [SelectionBase]
     public class Clothing : Item
     {
         public enum ClothingType

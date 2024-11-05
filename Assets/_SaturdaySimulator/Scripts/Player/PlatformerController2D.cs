@@ -45,8 +45,8 @@ namespace SaturdaySimulator
 
         private int _currentJumps;              // How many times we jumped before touching ground
         [SerializeField, ReadOnly] private float _fallTime;
-    
-        public bool OnGround { get; private set; } // Our flag to know if we're grounded
+
+        public bool OnGround { get; private set; } = true; // Our flag to know if we're grounded
 
         #region Expression-Bodies
     
@@ -69,6 +69,8 @@ namespace SaturdaySimulator
             _transform = GetComponent<Transform>();
             Body2D = GetComponent<Rigidbody2D>();
             Collider2D = GetComponent<BoxCollider2D>();
+            
+            // Debug.Log($"PlatformerController2D: {name} has been initialized.");
         
             CalculatePhysics();     // Calculate our initial physics variables
         }

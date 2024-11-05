@@ -2,6 +2,7 @@ using UnityEngine;
 
 namespace SaturdaySimulator
 {
+    [SelectionBase]
     public class Item : Collectable
     {
         public enum ItemType

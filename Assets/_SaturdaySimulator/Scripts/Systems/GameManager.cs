@@ -49,46 +49,44 @@ namespace SaturdaySimulator
             StateChanged?.Invoke(_currentState);
         }
 
-        // private void Update()
-        // {
-        //     UpdateState();
-        // }
-        //
-        // private void UpdateState()
-        // {
-        //     _currentState = GetState();
-        //
-        //     switch (_currentState)
-        //     {
-        //         case GameState.Intro:
-        //             break;
-        //         case GameState.Playing:
-        //             break;
-        //         case GameState.Menu:
-        //             break;
-        //         case GameState.Result:
-        //             break;
-        //         default:
-        //             throw new ArgumentOutOfRangeException();
-        //     }
-        // }
+        private void Update()
+        {
+            UpdateState();
+        }
+        
+        private void UpdateState()
+        {
+            _currentState = GetState();
+        
+            switch (_currentState)
+            {
+                case GameState.Intro:
+                    break;
+                case GameState.Playing:
+                    break;
+                case GameState.Menu:
+                    break;
+                case GameState.Result:
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+        }
         
         private GameState GetState()
         {
             return _currentState;
         }
 
-        // public void ChangeState(GameState newState)
-        // {
-        //     if (newState == _currentState)
-        //         return;
-        //     
-        //     _currentState = newState;
-        //     
-        //     Time.timeScale = _currentState != GameState.Playing ? 0f : 1f;
-        //     
-        //     StateChanged?.Invoke(_currentState);
-        // }
+        public void ChangeState(GameState newState)
+        {
+            if (newState == _currentState)
+                return;
+            
+            _currentState = newState;
+            
+            StateChanged?.Invoke(_currentState);
+        }
 
         private void OnStateChanged(GameState state)
         {
