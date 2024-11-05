@@ -7,7 +7,7 @@ namespace SaturdaySimulator
 {
     public class FootstepController : MonoBehaviour
     {
-        [SerializeField] private AudioSource _audioSource;
+        [SerializeField] private AudioSource[] _audioSources;
         [SerializeField] private List<AudioData> _footstepSounds;
         
         public string Tag { get; set; }
@@ -32,9 +32,14 @@ namespace SaturdaySimulator
             BedIndex *= soundTypes;
         }
 
-        public void PlayFootstep() => AudioHelper.PlaySound(GetAudioData((int)SoundType.Footstep), _audioSource);
+        public void SetAudioSources(AudioSource[] audioSources)
+        {
+            _audioSources = audioSources;
+        }
 
-        public void PlayLand() => AudioHelper.PlaySound(GetAudioData((int)SoundType.Land), _audioSource);
+        public void PlayFootstep() => AudioHelper.PlaySound(GetAudioData((int)SoundType.Footstep), _audioSources);
+
+        public void PlayLand() => AudioHelper.PlaySound(GetAudioData((int)SoundType.Land), _audioSources);
 
         private AudioData GetAudioData(int soundType)
         {

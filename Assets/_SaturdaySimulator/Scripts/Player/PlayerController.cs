@@ -1,3 +1,4 @@
+using System;
 using Baka.Audio;
 using Baka.Utilities;
 using UnityEngine;
@@ -11,7 +12,6 @@ namespace SaturdaySimulator
         
         [Header("Sound")]
         [SerializeField] private AudioData _jumpSound;
-        [SerializeField] private AudioData _landSound;
         
         [Header("Input")]
         [SerializeField] private InputActionReference _moveActionRef;
@@ -22,6 +22,7 @@ namespace SaturdaySimulator
         
         private PlatformerController2D _controller;
         private AudioSource _audioSource;
+        private AudioSource[] _audioSources;
         private Animator _animator;
         private FootstepController _footstepController;
 
@@ -54,8 +55,15 @@ namespace SaturdaySimulator
 
             _moveAction = _moveActionRef.ToInputAction();
             _jumpAction = _jumpActionRef.ToInputAction();
+
+            SetupAudio();
         }
-        
+
+        private void Start()
+        {
+            _footstepController.SetAudioSources(_audioSources);
+        }
+
         private void OnEnable()
         {
             _moveAction.Enable();
@@ -69,6 +77,8 @@ namespace SaturdaySimulator
 
             _controller.Jumped += OnJumped;
             _controller.Landed += OnLanded;
+
+            GameManager.Instance.StateChanged += OnGameStateChanged;
         }
 
         private void OnDisable()
@@ -84,10 +94,15 @@ namespace SaturdaySimulator
             
             _controller.Jumped -= OnJumped;
             _controller.Landed -= OnLanded;
+            
+            GameManager.Instance.StateChanged -= OnGameStateChanged;
         }
         
         private void Update()
         {
+            if (GameManager.Instance?.CurrentState != GameManager.GameState.Playing)
+                return;
+            
             _currentState = GetState();
             UpdateState();
             
@@ -141,6 +156,22 @@ namespace SaturdaySimulator
                     break;
                 case PlayerState.Jumping:
                     break;
+            }
+        }
+        
+        private void OnGameStateChanged(GameManager.GameState gameState)
+        {
+            if (gameState != GameManager.GameState.Playing)
+            {
+                _controller.enabled = false;
+                _controller.Collider2D.enabled = false;
+                _controller.Body2D.simulated = false;
+            }
+            else
+            {
+                _controller.enabled = true;
+                _controller.Collider2D.enabled = true;
+                _controller.Body2D.simulated = true;
             }
         }
 
@@ -198,8 +229,25 @@ namespace SaturdaySimulator
         #endregion
 
         #region Sound
+
+        private const int MaxAudioSources = 8;
         
-        private void PlaySound(AudioData audioData) => AudioHelper.PlaySound(audioData, _audioSource);
+        private void SetupAudio()
+        {
+            var o = new GameObject("Audio");
+            o.transform.SetParent(transform);
+            
+            _audioSources = new AudioSource[MaxAudioSources];
+
+            for (int i = 0; i < MaxAudioSources; i++)
+            {
+                var source = Instantiate(AudioController.Instance.SfxSource, o.transform);
+                source.name = $"Channel_{i}";
+                _audioSources[i] = source;
+            }
+        }
+        
+        private void PlaySound(AudioData audioData) => AudioHelper.PlaySound(audioData, _audioSources);
 
         #endregion
     }

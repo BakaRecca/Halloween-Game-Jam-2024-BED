@@ -17,13 +17,10 @@ namespace SaturdaySimulator
         
         public ClothingType CType => _clothingType;
 
-        // protected override void Collect(Inventory inventory)
-        // {
-        //     // Adds this item to the inventory
-        //     inventory.AddItem(_type);
-        //
-        //     // Call and do base.Collect from Collectable.cs after this override
-        //     base.Collect(inventory);
-        // }
+        protected override void Collect(Inventory inventory)
+        {
+            // Call and do base.Collect from Collectable.cs after this override
+            base.Collect(inventory);
+        }
     }
 }

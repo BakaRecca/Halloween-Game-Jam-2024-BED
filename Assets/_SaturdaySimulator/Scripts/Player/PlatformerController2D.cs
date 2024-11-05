@@ -39,9 +39,9 @@ namespace SaturdaySimulator
         public const float MovementThreshold = 0.001f;  // Threshold for minimum movement
 
         private Transform _transform;         // Cached reference to our Transform component
-        private Rigidbody2D _body2D;          // Reference to our physics body
 
         public BoxCollider2D Collider2D { get; private set; }
+        public Rigidbody2D Body2D { get; private set; }
 
         private int _currentJumps;              // How many times we jumped before touching ground
         [SerializeField, ReadOnly] private float _fallTime;
@@ -50,10 +50,10 @@ namespace SaturdaySimulator
 
         #region Expression-Bodies
     
-        public Vector2 Velocity => _body2D.linearVelocity;                    // Our current velocity from our physics body
+        public Vector2 Velocity => Body2D.linearVelocity;                    // Our current velocity from our physics body
     
-        public bool IsMovingUpwards => _body2D.linearVelocity.y > MovementThreshold;
-        public bool IsMovingDownwards => _body2D.linearVelocity.y < -MovementThreshold;
+        public bool IsMovingUpwards => Body2D.linearVelocity.y > MovementThreshold;
+        public bool IsMovingDownwards => Body2D.linearVelocity.y < -MovementThreshold;
     
         public int MaxJumps => _maxJumps;
 
@@ -67,7 +67,7 @@ namespace SaturdaySimulator
         {
             // Assign all our references
             _transform = GetComponent<Transform>();
-            _body2D = GetComponent<Rigidbody2D>();
+            Body2D = GetComponent<Rigidbody2D>();
             Collider2D = GetComponent<BoxCollider2D>();
         
             CalculatePhysics();     // Calculate our initial physics variables
@@ -90,7 +90,7 @@ namespace SaturdaySimulator
                 ResetJumps();
         
             // Landed (Was not grounded previous state, but now is)
-            if (!wasGrounded && OnGround && _body2D.linearVelocityY < 0.01f)
+            if (!wasGrounded && OnGround && Body2D.linearVelocityY < 0.01f)
             {
                 // ResetJumps();
                 
@@ -98,7 +98,7 @@ namespace SaturdaySimulator
                 // Debug.Log($"Landed: wasGrounded: {wasGrounded}, OnGround: {OnGround}, velocity.y: {_body2D.linearVelocityY}");
             }
             // Started Falling (Was grounded previous state, but now isn't)
-            else if (wasGrounded && !OnGround && _body2D.linearVelocityY < 0.01f)
+            else if (wasGrounded && !OnGround && Body2D.linearVelocityY < 0.01f)
             {
                 // Leaving this blank allows the character to still keep his jumps (coyote time)
                 // Otherwise, you can remove them here
@@ -132,7 +132,7 @@ namespace SaturdaySimulator
         private void UpdateVelocity()
         {
             // Sets our velocity equal to our Rigidbody2D's velocity
-            _velocity = _body2D.linearVelocity;
+            _velocity = Body2D.linearVelocity;
         
             // Do we have a directionX that's not 0 or if it's 
             if (_directionX != 0)
@@ -150,7 +150,7 @@ namespace SaturdaySimulator
             else
             {
                 // Mathf.Sign returns either a positive or negative value
-                var directionX = Mathf.Sign(_body2D.linearVelocity.x);
+                var directionX = Mathf.Sign(Body2D.linearVelocity.x);
             
                 // Take our absolute velocity value and subtract deceleration from it
                 _velocity.x = Mathf.Abs(_velocity.x) - _deceleration * Time.deltaTime;
@@ -161,7 +161,7 @@ namespace SaturdaySimulator
             }
         
             // Assign our newly calculated velocity back to our Rigidbody2D
-            _body2D.linearVelocity = _velocity;
+            Body2D.linearVelocity = _velocity;
         }
 
         public void SetDirectionX(int directionX)
@@ -215,9 +215,9 @@ namespace SaturdaySimulator
         
             // Apply jump force to our physics body
             // Applies a smaller amount jumping midair (Game feel)
-            var velocity = _body2D.linearVelocity;
+            var velocity = Body2D.linearVelocity;
             velocity.y = _jumpPower * (_currentJumps > 1 ? 0.75f : 1f);
-            _body2D.linearVelocity = velocity;
+            Body2D.linearVelocity = velocity;
         
             // Inform our listeners that we have jumped
             Jumped?.Invoke();
@@ -230,9 +230,9 @@ namespace SaturdaySimulator
                 return;
         
             // Cuts the upwards velocity with some fraction
-            var velocity = _body2D.linearVelocity;
+            var velocity = Body2D.linearVelocity;
             velocity.y *= 0.25f;
-            _body2D.linearVelocity = velocity;
+            Body2D.linearVelocity = velocity;
         }
 
         private bool IsGrounded()
@@ -244,7 +244,7 @@ namespace SaturdaySimulator
         private void GravityAdjust()
         {
             // Changes our gravity scale according to if we're falling or moving upwards
-            _body2D.gravityScale = _body2D.linearVelocity.y < 0 ? _gravityDown : _gravityUp;
+            Body2D.gravityScale = Body2D.linearVelocity.y < 0 ? _gravityDown : _gravityUp;
         }
 
         public void ResetJumps()

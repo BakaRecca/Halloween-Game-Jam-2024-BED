@@ -7,6 +7,8 @@ namespace SaturdaySimulator
     {
         // private static readonly bool _log = false;
 
+        private const float DefaultSpatialBlend = 0.4f;
+
         public static void PlaySound(AudioData audioData, AudioSource source)
         {
             // if (_log)
@@ -19,6 +21,11 @@ namespace SaturdaySimulator
             source.volume = audioData.Volume;
             source.pitch = audioData.Pitch;
             source.Play();
+        }
+
+        public static void PlaySound(AudioData audioData, AudioSource[] sources)
+        {
+            PlaySound(audioData, GetAvailableAudioSource(sources));
         }
         
         // /// <summary>
@@ -34,7 +41,7 @@ namespace SaturdaySimulator
         
         public static AudioSource Play3DClip(AudioData audioData, AudioSource source, Vector2 position)
         {
-            return PlayClipAtPoint(audioData, source, position, 0.5f);
+            return PlayClipAtPoint(audioData, source, position);
         }
     
         private const float SoundBuffer = 0.01f;
@@ -47,7 +54,7 @@ namespace SaturdaySimulator
         /// <param name="position">Position in world space from which sound originates.</param>
         /// <param name="spatialBlend">Goes from 0 (2D) and 1 (3D).</param>
         /// <returns></returns>
-        public static AudioSource PlayClipAtPoint(AudioData audioData, AudioSource source, Vector3 position = default, float spatialBlend = 1f)
+        public static AudioSource PlayClipAtPoint(AudioData audioData, AudioSource source, Vector3 position = default, float spatialBlend = DefaultSpatialBlend)
         {
             if (audioData.Clip == null)
             {
@@ -58,6 +65,7 @@ namespace SaturdaySimulator
             GameObject gameObject = new GameObject("SoundPlayer - One shot audio") { transform = { position = position } };
         
             AudioSource audioSource = gameObject.AddComponent<AudioSource>();
+            // AudioSource audioSource = Object.Instantiate(AudioController.Instance.SfxSource, gameObject.transform);
             audioSource.outputAudioMixerGroup = source.outputAudioMixerGroup;
             audioSource.clip = audioData.Clip;
             audioSource.spatialBlend = spatialBlend;
@@ -67,6 +75,18 @@ namespace SaturdaySimulator
         
             Object.Destroy(gameObject, audioData.Clip.length + SoundBuffer);
             return audioSource;
+        }
+        
+        public static AudioSource GetAvailableAudioSource(AudioSource[] audioSources)
+        {
+            foreach (var source in audioSources)
+            {
+                if (!source.isPlaying)
+                    return source;
+            }
+            
+            Debug.LogWarning($"All sources are playing! Consider adding more audio sources.");
+            return audioSources[0];
         }
     }
 }

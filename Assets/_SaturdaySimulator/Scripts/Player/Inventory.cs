@@ -1,5 +1,3 @@
-// using System.Collections.Generic;
-
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -28,15 +26,6 @@ namespace SaturdaySimulator
         
             // if (type == ItemType.Crystal)
             //     HUDController.Instance.UpdateCrystals(_items[type]);// + 98);
-
-            // if (type == ItemType.Crystal)
-            //     HUDController.Instance.UpdateScore(_items[type]);// + 198);
-        
-            // if (type == ItemType.KeyRed)
-            //     HUDController.Instance.UpdateKeys(_items[type]);// + 8);
-        
-            // if (type == ItemType.Crystal)
-            //     HUDController.Instance.UpdateTime(_items[type]);// + 58.69f);
             
             // Print();
         }
