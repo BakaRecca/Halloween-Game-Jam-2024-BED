@@ -1,3 +1,5 @@
+// using System.Collections.Generic;
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -5,15 +7,15 @@ namespace SaturdaySimulator
 {
     public class Inventory : MonoBehaviour
     {
-        private Dictionary<ItemType, int> _items;       // This keeps track of all our current holding items
+        private Dictionary<Item.ItemType, int> _items;       // This keeps track of all our current holding items
 
         private void Awake()
         {
             // Initializes our items
-            _items = new Dictionary<ItemType, int>();
+            _items = new Dictionary<Item.ItemType, int>();
         }
 
-        public void AddItem(ItemType type)
+        public void AddItem(Item.ItemType type)
         {
             // If we already have the collected item type, increment it by one.
             // Otherwise, add this new item type ot our items
@@ -39,7 +41,7 @@ namespace SaturdaySimulator
             // Print();
         }
 
-        public bool TryUseItem(ItemType type)
+        public bool TryUseItem(Item.ItemType type)
         {
             // If we don't have the requested item we can't use it
             if (!HasItem(type))
@@ -56,7 +58,7 @@ namespace SaturdaySimulator
             return true;
         }
 
-        private bool HasItem(ItemType type)
+        private bool HasItem(Item.ItemType type)
         {
             // Checks if we have the item type and more than 0 amount of it
             return _items.ContainsKey(type) && _items[type] > 0;

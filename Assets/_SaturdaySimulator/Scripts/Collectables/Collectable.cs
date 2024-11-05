@@ -6,11 +6,8 @@ namespace SaturdaySimulator
 {
     public class Collectable : MonoBehaviour
     {
-        [SerializeField] protected ItemType _type;         // Determinants which type of item this is
         [SerializeField] private AudioData _collectSound;  // Reference to our collect sound effect
         [SerializeField] private GameObject _effectPrefab; // Reference to our effect prefab
-
-        public ItemType Type => _type;
         
         private AudioSource _audioSource;
 
@@ -69,11 +66,5 @@ namespace SaturdaySimulator
             AudioHelper.Play3DClip(audioData, _audioSource, transform.position);
             // AudioHelper.Play2DClip(audioData, _audioSource);
         }
-    }
-
-    public enum ItemType
-    {
-        Coin,
-        Clothing
     }
 }

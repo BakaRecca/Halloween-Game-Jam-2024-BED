@@ -1,7 +1,19 @@
+using UnityEngine;
+
 namespace SaturdaySimulator
 {
     public class Item : Collectable
     {
+        public enum ItemType
+        {
+            Coin,
+            Clothing
+        }
+        
+        [SerializeField] private ItemType _type;         // Determinants which type of item this is
+        
+        public ItemType Type => _type;
+        
         protected override void Collect(Inventory inventory)
         {
             // Adds this item to the inventory
