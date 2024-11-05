@@ -64,7 +64,7 @@ namespace SaturdaySimulator
         private void PlaySound(AudioData audioData)
         {
             // AudioHelper.PlaySound(audioData, _audioSource);
-            AudioHelper.Play3DClip(audioData, _audioSource, transform.position);
+            AudioHelper.Play3DClip(audioData, transform.position);
             // AudioHelper.Play2DClip(audioData, _audioSource);
         }
     }

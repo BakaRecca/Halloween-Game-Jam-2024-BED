@@ -659,7 +659,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dadbcb6a6f4c478ba0d78309f246744c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _sfxSource: {fileID: 871413134288112173, guid: 97c90893d28584c138816fda597692a3, type: 3}
+  _sfxSourcePrefab: {fileID: 871413134288112173, guid: 97c90893d28584c138816fda597692a3, type: 3}
 --- !u!1001 &176462164
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3851,10 +3851,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.000390625
-    y: 0.73680556
-    width: 0.45234376
-    height: 0.375
+    x: 0
+    y: 0
+    width: 1
+    height: 1
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -5106,7 +5106,7 @@ MonoBehaviour:
   _decelerateTime: 0.15
   _velocity: {x: 0, y: 0}
   _maxJumps: 1
-  _jumpPower: 216
+  _jumpPower: 230
   _gravityUp: 64
   _gravityDown: 80
   _groundMask:
@@ -6429,8 +6429,8 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1250318558}
+  - {fileID: 155523297}
   - {fileID: 63672181}
   - {fileID: 1247300279}
   - {fileID: 924806457}
   - {fileID: 1536850444}
-  - {fileID: 155523297}

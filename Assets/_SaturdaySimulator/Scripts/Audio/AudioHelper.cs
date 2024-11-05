@@ -43,6 +43,12 @@ namespace SaturdaySimulator
         {
             return PlayClipAtPoint(audioData, source, position);
         }
+        
+        public static AudioSource Play3DClip(AudioData audioData, Vector2 position)
+        {
+            var source = GetAvailableAudioSource(AudioController.Instance.SFXSources);
+            return PlayClipAtPoint(audioData, source, position);
+        }
     
         private const float SoundBuffer = 0.01f;
         
@@ -63,9 +69,8 @@ namespace SaturdaySimulator
             }
         
             GameObject gameObject = new GameObject("SoundPlayer - One shot audio") { transform = { position = position } };
-        
+            
             AudioSource audioSource = gameObject.AddComponent<AudioSource>();
-            // AudioSource audioSource = Object.Instantiate(AudioController.Instance.SfxSource, gameObject.transform);
             audioSource.outputAudioMixerGroup = source.outputAudioMixerGroup;
             audioSource.clip = audioData.Clip;
             audioSource.spatialBlend = spatialBlend;
