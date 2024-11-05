@@ -236,12 +236,14 @@ namespace SaturdaySimulator
         {
             var o = new GameObject("Audio");
             o.transform.SetParent(transform);
+            o.transform.localPosition = Vector3.zero;
             
             _audioSources = new AudioSource[MaxAudioSources];
 
             for (int i = 0; i < MaxAudioSources; i++)
             {
                 var source = Instantiate(AudioController.Instance.SfxSource, o.transform);
+                source.transform.localPosition = Vector3.zero;
                 source.name = $"Channel_{i}";
                 _audioSources[i] = source;
             }

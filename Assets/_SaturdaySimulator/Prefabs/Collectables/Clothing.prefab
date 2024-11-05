@@ -47,9 +47,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b17adadd635e49afb52774da48b110a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _type: 1
   _collectSound: {fileID: 11400000, guid: 1a991d54f8e314ea783469222d43bc89, type: 2}
   _effectPrefab: {fileID: 2345963066812109755, guid: 037f1ee3b1eec4213972281940abc5d2, type: 3}
+  _type: 1
   _clothingType: 0
 --- !u!58 &815260115321175626
 CircleCollider2D:
@@ -195,12 +195,12 @@ GameObject:
   - component: {fileID: 234763667613799879}
   - component: {fileID: 3865922117086762783}
   m_Layer: 8
-  m_Name: Triangle
+  m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &234763667613799879
 Transform:
   m_ObjectHideFlags: 0

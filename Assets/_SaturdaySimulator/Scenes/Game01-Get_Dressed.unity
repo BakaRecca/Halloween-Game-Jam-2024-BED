@@ -3448,7 +3448,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 792774463573438029, guid: 8baf6599c47b14e578bc7b618f1ed3e8, type: 3}
       propertyPath: m_Name
-      value: Clothing-Pants (1)
+      value: Clothing-Shorts (1)
       objectReference: {fileID: 0}
     - target: {fileID: 5063553236069759238, guid: 8baf6599c47b14e578bc7b618f1ed3e8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3669,7 +3669,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 792774463573438029, guid: 8baf6599c47b14e578bc7b618f1ed3e8, type: 3}
       propertyPath: m_Name
-      value: Clothing-Pants
+      value: Clothing-Shorts
       objectReference: {fileID: 0}
     - target: {fileID: 5063553236069759238, guid: 8baf6599c47b14e578bc7b618f1ed3e8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3851,10 +3851,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
+    x: 0.000390625
+    y: 0.73680556
+    width: 0.45234376
+    height: 0.375
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -5843,7 +5843,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 792774463573438029, guid: 8baf6599c47b14e578bc7b618f1ed3e8, type: 3}
       propertyPath: m_Name
-      value: Clothing-Pants (2)
+      value: Clothing-Shorts (2)
       objectReference: {fileID: 0}
     - target: {fileID: 5063553236069759238, guid: 8baf6599c47b14e578bc7b618f1ed3e8, type: 3}
       propertyPath: m_LocalPosition.x
