@@ -2052,7 +2052,7 @@ Transform:
   m_GameObject: {fileID: 670151583}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 16, y: -8, z: 0}
+  m_LocalPosition: {x: 32, y: -8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3505,9 +3505,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0.73680556
-    width: 0.45234376
-    height: 0.375
+    y: 0.18287037
+    width: 0.13072917
+    height: 0.08333333
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -3713,7 +3713,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: fe553bbb7057e42138e037ffa0a87f6a, type: 2}
   - {fileID: 11400000, guid: 3a022a54e1b5a423282c8d1f33eb82f1, type: 2}
   - {fileID: 11400000, guid: dcf6d143ab24144b6af65a44d0fb5e79, type: 2}
-  SoundTypes: 2
 --- !u!1 &1268063629
 GameObject:
   m_ObjectHideFlags: 0
@@ -4639,7 +4638,7 @@ MonoBehaviour:
   _decelerateTime: 0.15
   _velocity: {x: 0, y: 0}
   _maxJumps: 1
-  _jumpPower: 280
+  _jumpPower: 250
   _gravityUp: 64
   _gravityDown: 80
   _groundMask:
