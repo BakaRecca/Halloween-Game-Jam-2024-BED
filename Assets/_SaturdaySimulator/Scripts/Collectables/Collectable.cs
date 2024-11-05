@@ -9,15 +9,11 @@ namespace SaturdaySimulator
     {
         [SerializeField] private AudioData _collectSound;  // Reference to our collect sound effect
         [SerializeField] private GameObject _effectPrefab; // Reference to our effect prefab
-        
-        private AudioSource _audioSource;
 
         private event Action Collected;     // Event called when we have collected this object
 
         private void Awake()
         {
-            _audioSource = GetComponent<AudioSource>();
-            
             // Remove this object when Collected is invoked
             Collected += RemoveObject;
         }
