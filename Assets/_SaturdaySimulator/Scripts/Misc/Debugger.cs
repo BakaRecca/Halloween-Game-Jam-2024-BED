@@ -15,8 +15,11 @@ namespace SaturdaySimulator
             if (_instance == null)
                 _instance = this;
             else
+            {
                 Destroy(gameObject);
-            
+                return;
+            }
+
             DontDestroyOnLoad(gameObject);
             
             _reloadAction.ToInputAction().Enable();

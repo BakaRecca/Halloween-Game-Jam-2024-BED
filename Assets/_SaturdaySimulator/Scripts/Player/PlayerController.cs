@@ -100,37 +100,39 @@ namespace SaturdaySimulator
             
             _moveAction.Disable();
             _jumpAction.Disable();
+            
+            Locator.ProvidePlayer(null);
         }
 
-        private void OnEnable()
-        {
-            // _moveAction.performed += OnMove;
-            // _moveAction.canceled += OnMove;
-            //
-            // _jumpAction.performed += OnJump;
-            // _jumpAction.canceled += OnJump;
-
-            // _controller.Jumped += OnJumped;
-            // _controller.Landed += OnLanded;
-            
-            // _moveAction.Enable();
-            // _jumpAction.Enable();
-        }
-
-        private void OnDisable()
-        {
-            // _moveAction.performed -= OnMove;
-            // _moveAction.canceled -= OnMove;
-            //
-            // _jumpAction.performed -= OnJump;
-            // _jumpAction.canceled -= OnJump;
-            
-            // _controller.Jumped -= OnJumped;
-            // _controller.Landed -= OnLanded;
-            
-            // _moveAction.Disable();
-            // _jumpAction.Disable();
-        }
+        // private void OnEnable()
+        // {
+        //     // _moveAction.performed += OnMove;
+        //     // _moveAction.canceled += OnMove;
+        //     //
+        //     // _jumpAction.performed += OnJump;
+        //     // _jumpAction.canceled += OnJump;
+        //
+        //     // _controller.Jumped += OnJumped;
+        //     // _controller.Landed += OnLanded;
+        //     
+        //     // _moveAction.Enable();
+        //     // _jumpAction.Enable();
+        // }
+        //
+        // private void OnDisable()
+        // {
+        //     // _moveAction.performed -= OnMove;
+        //     // _moveAction.canceled -= OnMove;
+        //     //
+        //     // _jumpAction.performed -= OnJump;
+        //     // _jumpAction.canceled -= OnJump;
+        //     
+        //     // _controller.Jumped -= OnJumped;
+        //     // _controller.Landed -= OnLanded;
+        //     
+        //     // _moveAction.Disable();
+        //     // _jumpAction.Disable();
+        // }
         
         private void Update()
         {

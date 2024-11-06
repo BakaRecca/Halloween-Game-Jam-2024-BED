@@ -37,8 +37,11 @@ namespace SaturdaySimulator
             if (_instance == null)
                 _instance = this;
             else
+            {
                 Destroy(gameObject);
-            
+                return;
+            }
+
             Locator.ProvideGame(this);
             
             StateChanged += OnStateChanged;

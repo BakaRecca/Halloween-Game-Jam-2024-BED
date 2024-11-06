@@ -11,16 +11,19 @@ namespace SaturdaySimulator
         public static void ProvideGame(GameManager game)
         {
             Game = game;
+            // Debug.Log($"Game provided! {Game.name}");
         }
         
         public static void ProvideAudio(AudioController audio)
         {
             Audio = audio;
+            // Debug.Log($"Audio provided! {Audio.name}");
         }
 
         public static void ProvidePlayer(GameObject player)
         {
             Player = player;
+            // Debug.Log(Player == null ? $"Player is removed from Locator!" : $"Player provided! {Player.name}");
         }
     }
 }
