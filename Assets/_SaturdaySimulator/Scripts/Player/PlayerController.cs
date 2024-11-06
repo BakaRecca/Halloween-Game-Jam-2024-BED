@@ -40,6 +40,9 @@ namespace SaturdaySimulator
             Run,
             Jumping
         }
+
+        private static GameManager Game => Locator.Game;
+        private static AudioController Audio => Locator.Audio;
         
         #endregion
 
@@ -56,7 +59,23 @@ namespace SaturdaySimulator
 
             SetupAudio();
             
-            GameManager.Instance.StateChanged += OnGameStateChanged;
+            Game.StateChanged += OnGameStateChanged;
+            
+            _controller.Jumped += OnJumped;
+            _controller.Landed += OnLanded;
+            
+            
+            
+            _moveAction.performed += OnMove;
+            _moveAction.canceled += OnMove;
+            
+            _jumpAction.performed += OnJump;
+            _jumpAction.canceled += OnJump;
+            
+            _moveAction.Enable();
+            _jumpAction.Enable();
+            
+            Locator.ProvidePlayer(gameObject);
         }
 
         private void Start()
@@ -66,34 +85,12 @@ namespace SaturdaySimulator
 
         private void OnDestroy()
         {
-            GameManager.Instance.StateChanged -= OnGameStateChanged;
-        }
-
-        private void OnEnable()
-        {
-            _moveAction.Enable();
-            _jumpAction.Enable();
+            Game.StateChanged -= OnGameStateChanged;
             
-            _moveAction.performed += OnMove;
-            _moveAction.canceled += OnMove;
+            _controller.Jumped -= OnJumped;
+            _controller.Landed -= OnLanded;
             
-            _jumpAction.performed += OnJump;
-            _jumpAction.canceled += OnJump;
-
-            _controller.Jumped += OnJumped;
-            _controller.Landed += OnLanded;
             
-            _controller.enabled = true;
-            if (_controller.Collider2D != null)
-                _controller.Collider2D.enabled = true;
-            if (_controller.Body2D != null)
-                _controller.Body2D.simulated = true;
-        }
-
-        private void OnDisable()
-        {
-            _moveAction.Disable();
-            _jumpAction.Disable();
             
             _moveAction.performed -= OnMove;
             _moveAction.canceled -= OnMove;
@@ -101,17 +98,43 @@ namespace SaturdaySimulator
             _jumpAction.performed -= OnJump;
             _jumpAction.canceled -= OnJump;
             
-            _controller.Jumped -= OnJumped;
-            _controller.Landed -= OnLanded;
+            _moveAction.Disable();
+            _jumpAction.Disable();
+        }
+
+        private void OnEnable()
+        {
+            // _moveAction.performed += OnMove;
+            // _moveAction.canceled += OnMove;
+            //
+            // _jumpAction.performed += OnJump;
+            // _jumpAction.canceled += OnJump;
+
+            // _controller.Jumped += OnJumped;
+            // _controller.Landed += OnLanded;
             
-            _controller.enabled = false;
-            _controller.Collider2D.enabled = false;
-            _controller.Body2D.simulated = false;
+            // _moveAction.Enable();
+            // _jumpAction.Enable();
+        }
+
+        private void OnDisable()
+        {
+            // _moveAction.performed -= OnMove;
+            // _moveAction.canceled -= OnMove;
+            //
+            // _jumpAction.performed -= OnJump;
+            // _jumpAction.canceled -= OnJump;
+            
+            // _controller.Jumped -= OnJumped;
+            // _controller.Landed -= OnLanded;
+            
+            // _moveAction.Disable();
+            // _jumpAction.Disable();
         }
         
         private void Update()
         {
-            if (GameManager.Instance?.CurrentState != GameManager.GameState.Playing)
+            if (Game?.CurrentState != GameManager.GameState.Playing)
                 return;
             
             _currentState = GetState();
@@ -159,6 +182,11 @@ namespace SaturdaySimulator
 
         private void UpdateState()
         {
+            if (_jumpPressed && !_requireNewJumpPress)
+            {
+                _controller.Jump();
+            }
+            
             switch (_currentState)
             {
                 case PlayerState.Idle:
@@ -166,20 +194,15 @@ namespace SaturdaySimulator
                 case PlayerState.Run:
                     break;
                 case PlayerState.Jumping:
+                    if (!_jumpPressed)
+                        _controller.JumpDecrease();
                     break;
             }
         }
         
         private void OnGameStateChanged(GameManager.GameState gameState)
         {
-            if (gameState != GameManager.GameState.Playing)
-            {
-                OnDisable();
-            }
-            else
-            {
-                OnEnable();
-            }
+            enabled = gameState == GameManager.GameState.Playing;
         }
 
         #endregion
@@ -199,16 +222,21 @@ namespace SaturdaySimulator
             _movementInput.x = Mathf.Abs(xInput) > StickDeadzoneMin ? Mathf.Sign(xInput) : 0f;
         }
 
+        private bool _requireNewJumpPress;
+        private bool _jumpPressed;
+        
         private void OnJump(InputAction.CallbackContext ctx)
         {
             if (ctx.performed)
             {
-                _controller.Jump();
+                _jumpPressed = true;
+                _controller.SetJumpBuffer();
                 // Debug.Log($"Jump Pressed: {ctx.ReadValueAsButton()}");
             }
             else if (ctx.canceled)
             {
-                _controller.JumpDecrease();
+                _jumpPressed = false;
+                _requireNewJumpPress = false;
                 // Debug.Log($"Jump Canceled: {ctx.ReadValueAsButton()}");
             }
         }
@@ -216,6 +244,8 @@ namespace SaturdaySimulator
         private void OnJumped()
         {
             _currentState = PlayerState.Jumping;
+            
+            _requireNewJumpPress = true;
             
             PlaySound(_jumpSound);
         }
@@ -249,7 +279,7 @@ namespace SaturdaySimulator
 
             for (int i = 0; i < MaxAudioSources; i++)
             {
-                var source = Instantiate(AudioController.Instance.SFXSourcePrefab, o.transform);
+                var source = Instantiate(Audio.SFXSourcePrefab, o.transform);
                 source.transform.localPosition = Vector3.zero;
                 source.name = $"Channel_{i}";
                 _audioSources[i] = source;

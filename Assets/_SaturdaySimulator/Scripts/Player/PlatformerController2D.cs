@@ -29,6 +29,9 @@ namespace SaturdaySimulator
         [SerializeField] private LayerMask _groundMask;             // Our grounded LayerMask
         [SerializeField] private float _groundCheckDistance = 0.1f; // Physics Cast distance amount
         [SerializeField] private float _coyoteTime = 0.2f;
+        [SerializeField] private float _jumpBufferTime = 0.2f;
+        private float _coyoteTimeCounter;
+        private float _jumpBufferCounter;
     
         public LayerMask GroundMask => _groundMask;
         public float GroundCheckDistance => _groundCheckDistance;
@@ -44,7 +47,6 @@ namespace SaturdaySimulator
         public Rigidbody2D Body2D { get; private set; }
 
         private int _currentJumps;              // How many times we jumped before touching ground
-        [SerializeField, ReadOnly] private float _fallTime;
 
         public bool OnGround { get; private set; } = true; // Our flag to know if we're grounded
 
@@ -69,10 +71,15 @@ namespace SaturdaySimulator
             _transform = GetComponent<Transform>();
             Body2D = GetComponent<Rigidbody2D>();
             Collider2D = GetComponent<BoxCollider2D>();
-            
-            // Debug.Log($"PlatformerController2D: {name} has been initialized.");
         
             CalculatePhysics();     // Calculate our initial physics variables
+
+            Locator.Game.StateChanged += OnGameStateChanged;
+        }
+
+        private void OnDestroy()
+        {
+            Locator.Game.StateChanged -= OnGameStateChanged;
         }
 
         private void Update()
@@ -88,13 +95,14 @@ namespace SaturdaySimulator
             // Check and update state of OnGround
             OnGround = IsGrounded();
 
-            if (OnGround)
-                ResetJumps();
+            // if (OnGround)
+            //     ResetJumps();
         
             // Landed (Was not grounded previous state, but now is)
-            if (!wasGrounded && OnGround && Body2D.linearVelocityY < 0.01f)
+            // if (!wasGrounded && OnGround && Body2D.linearVelocityY < 0.01f)
+            if (!wasGrounded && OnGround)
             {
-                // ResetJumps();
+                ResetJumps();
                 
                 Landed?.Invoke();
                 // Debug.Log($"Landed: wasGrounded: {wasGrounded}, OnGround: {OnGround}, velocity.y: {_body2D.linearVelocityY}");
@@ -106,14 +114,29 @@ namespace SaturdaySimulator
                 // Otherwise, you can remove them here
                 // _currentJumps = _maxJumps;
 
-                _fallTime = Time.unscaledTime;
-                
-                // Debug.Log($"Started falling. jumpTime: {_jumpTime}");
+                _coyoteTimeCounter = Time.unscaledTime;
             }
 
             GravityAdjust(); // Adjusts gravity
         }
-    
+
+        private void OnEnable()
+        {
+            Body2D.simulated = true;
+            Collider2D.enabled = true;
+        }
+
+        private void OnDisable()
+        {
+            Body2D.simulated = false;
+            Collider2D.enabled = false;
+        }
+
+        private void OnGameStateChanged(GameManager.GameState state)
+        {
+            enabled = state == GameManager.GameState.Playing;
+        }
+
         #endregion
 
         #region Initialize
@@ -192,28 +215,35 @@ namespace SaturdaySimulator
 
         #region Vertical
 
+        private bool CanCoyoteJump => _coyoteTimeCounter + _coyoteTime - Time.unscaledTime > 0f;
+        private bool HasBufferedJump => _jumpBufferCounter + _jumpBufferTime - Time.unscaledTime > 0f;
+
+        private bool AllowedToJump()
+        {
+            if (OnGround)
+            {
+                if (HasBufferedJump)
+                    return true;
+            }
+            else
+            {
+                if (CanCoyoteJump)
+                    return true;
+
+                if (_currentJumps > 0 && _currentJumps < _maxJumps)
+                    return true;
+            }
+            
+            return false;
+        }
+
         public void Jump()
         {
-            // Debug.Log($"Jumped: grounded: {OnGround}\n" +
-            //           $"jumpTime: {_jumpTime}, time:{Time.unscaledTime} ({Time.unscaledTime - _jumpTime}) > coyoteTime: {_coyoteTime} = {Time.unscaledTime - _jumpTime > _coyoteTime}");
-            
-            // Check to see if we pressed jump and have jumps remaining
-            if (_currentJumps >= _maxJumps)
-            {
-                // Debug.Log($"No more jumps available: {_currentJumps} / {_maxJumps}");
+            if (!AllowedToJump())
                 return;
-            }
-
-            if (!OnGround && Time.unscaledTime - _fallTime > _coyoteTime)
-            {
-                // Debug.Log($"Coyote too late: {Time.unscaledTime - _jumpTime} > coyote time: {_coyoteTime}!");
-                return;
-            }
         
             // Increment our current jumps counter
             _currentJumps++;
-            
-            // Debug.Log($"Jumped: {_currentJumps} / {_maxJumps}");
         
             // Apply jump force to our physics body
             // Applies a smaller amount jumping midair (Game feel)
@@ -254,7 +284,12 @@ namespace SaturdaySimulator
             // Reset current jumps to 0
             _currentJumps = 0;
             
-            _fallTime = 0f;
+            _coyoteTimeCounter = 0f;
+        }
+
+        public void SetJumpBuffer()
+        {
+            _jumpBufferCounter = Time.unscaledTime;
         }
 
         #endregion
