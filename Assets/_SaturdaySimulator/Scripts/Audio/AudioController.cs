@@ -4,7 +4,7 @@ namespace SaturdaySimulator
 {
     public class AudioController : MonoBehaviour
     {
-        public static AudioController Instance { get; private set; }
+        private static AudioController _instance;
         
         [SerializeField] private AudioSource _sfxSourcePrefab;
 
@@ -16,14 +16,16 @@ namespace SaturdaySimulator
 
         private void Awake()
         {
-            if (Instance == null)
-                Instance = this;
+            if (_instance == null)
+                _instance = this;
             else
                 Destroy(gameObject);
             
             DontDestroyOnLoad(gameObject);
 
             Initialize();
+            
+            Locator.ProvideAudio(this);
         }
 
         private void Initialize()

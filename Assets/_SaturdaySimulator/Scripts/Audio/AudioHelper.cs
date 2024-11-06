@@ -7,6 +7,8 @@ namespace SaturdaySimulator
     {
         // private static readonly bool _log = false;
 
+        private static AudioController Audio => Locator.Audio;
+
         private const float DefaultSpatialBlend = 0.4f;
 
         public static void PlaySound(AudioData audioData, AudioSource source)
@@ -46,7 +48,7 @@ namespace SaturdaySimulator
         
         public static AudioSource Play3DClip(AudioData audioData, Vector2 position)
         {
-            var source = GetAvailableAudioSource(AudioController.Instance.SFXSources);
+            var source = GetAvailableAudioSource(Audio.SFXSources);
             return PlayClipAtPoint(audioData, source, position);
         }
     

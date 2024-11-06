@@ -5,7 +5,9 @@ namespace SaturdaySimulator
 {
     public class GameManager : MonoBehaviour
     {
-        public static GameManager Instance { get; private set; }
+        private static GameManager _instance;
+        
+        [SerializeField] private bool _useTimeScale;
         
         public enum GameState
         {
@@ -23,16 +25,21 @@ namespace SaturdaySimulator
 
         private void OnValidate()
         {
+            if (!Application.isPlaying)
+                return;
+            
             if (_validateState != _currentState)
                 StateChanged?.Invoke(_validateState = _currentState);
         }
 
         private void Awake()
         {
-            if (Instance == null)
-                Instance = this;
+            if (_instance == null)
+                _instance = this;
             else
                 Destroy(gameObject);
+            
+            Locator.ProvideGame(this);
             
             StateChanged += OnStateChanged;
         }
@@ -90,7 +97,8 @@ namespace SaturdaySimulator
 
         private void OnStateChanged(GameState state)
         {
-            Time.timeScale = _currentState != GameState.Playing ? 0f : 1f;
+            if (_useTimeScale)
+                Time.timeScale = _currentState != GameState.Playing ? 0f : 1f;
         }
     }
 }

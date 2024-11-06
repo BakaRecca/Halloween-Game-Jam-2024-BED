@@ -770,8 +770,8 @@
                 },
                 {
                     "name": "",
-                    "id": "dbe6c150-3f76-4596-b62d-a9b96ab00166",
-                    "path": "*/{Submit}",
+                    "id": "287b8296-fa70-477b-be1b-c0d75371f299",
+                    "path": "<Keyboard>/enter",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
