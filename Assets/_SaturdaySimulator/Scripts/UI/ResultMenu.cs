@@ -16,6 +16,7 @@ namespace SaturdaySimulator
     
         [Header("UI Elements")]
         [SerializeField] private TMP_Text _timeText;
+        [SerializeField] private TMP_Text _timeBonusText;
         [SerializeField] private TMP_Text _coinBonusText;
         [SerializeField] private TMP_Text _coinsTotalText;
         [SerializeField] private Button _continueButton;
