@@ -2,7 +2,12 @@ fileFormatVersion: 2
 guid: e2d14a2e786444046ae46b75865b421a
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Loop
+    second: {fileID: 7400000, guid: 321e5d41b271a447ca929f0c885eee53, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 
@@ -97,7 +102,7 @@ ScriptedImporter:
     addSortingGroup: 1
     addShadowCasters: 0
   importFileNodeState: 1
-  platformSettingsDirtyTick: 638663506813714610
+  platformSettingsDirtyTick: 638666210484924860
   textureAssetName: 
   singleSpriteImportData:
   - name: 
