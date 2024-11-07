@@ -1,4 +1,7 @@
 using System;
+using System.Threading.Tasks;
+using Baka.Utilities;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -13,10 +16,24 @@ namespace SaturdaySimulator
     
     public class SceneHandler : MonoBehaviour
     {
+        #region Variables
+        
         private static SceneHandler _instance;
 
+        [SerializeField, ReadOnly] private SceneType _currentScene;
         public bool IsLoading { get; private set; }
         public event Action SceneLoaded;
+        
+        [Header("Transition")]
+        [SerializeField] private float _fadeInDuration = 1f;
+        [SerializeField] private float _fadeOutDuration = 1f;
+        
+        private Tweener _tweener;
+        private CanvasGroup _canvasGroup;
+        
+        #endregion
+
+        #region Unity Event Functions
 
         private void Awake()
         {
@@ -30,24 +47,97 @@ namespace SaturdaySimulator
             
             DontDestroyOnLoad(gameObject);
             
+            _canvasGroup = GetComponentInChildren<CanvasGroup>();
+            
             Locator.ProvideSceneLoader(this);
         }
 
-        public void LoadScene(SceneType scene)
+        private async void Start()
+        {
+            await FadeIn();
+        }
+
+        private void OnDestroy()
+        {
+            _tweener?.Kill();
+        }
+        
+        #endregion
+
+        #region Loading
+
+        public void Reload()
+        {
+            Load(_currentScene);
+        }
+
+        public async void Load(SceneType scene)
         {
             IsLoading = true;
+            
+            _currentScene = scene;
             
             EventSystem.current.SetSelectedGameObject(null);
             
             SceneManager.sceneLoaded -= OnSceneLoaded;
             SceneManager.sceneLoaded += OnSceneLoaded;
+
+            await FadeOut();
             
             SceneManager.LoadScene((int)scene);
         }
 
-        private void OnSceneLoaded(Scene arg0, LoadSceneMode arg1)
+        private async void OnSceneLoaded(Scene arg0, LoadSceneMode arg1)
         {
-            SceneLoaded?.Invoke();
+            await FadeIn();
+            
+            // SceneLoaded?.Invoke();
         }
+        
+        #endregion
+
+        #region Transitions
+        
+        private async Task FadeIn()
+        {
+            // Debug.Log($"Fade In {_fadeOutDuration}");
+            
+            _tweener?.Kill();
+            
+            IsLoading = true;
+
+            _canvasGroup.alpha = 1f;
+            _tweener = _canvasGroup.DOFade(0f, _fadeInDuration).SetUpdate(true).OnComplete( () => IsLoading = false);
+            
+            while (IsLoading)
+            {
+                await Task.Yield();
+            }
+            
+            SceneLoaded?.Invoke();
+            
+            // Debug.Log($"Fade In Completed!");
+        }
+        
+        private async Task FadeOut()
+        {
+            // Debug.Log($"Fade Out {_fadeOutDuration}");
+            
+            _tweener?.Kill();
+            
+            IsLoading = true;
+            
+            _canvasGroup.alpha = 0f;
+            _tweener = _canvasGroup.DOFade(1f, _fadeOutDuration).SetUpdate(true).OnComplete( () => IsLoading = false);
+
+            while (IsLoading)
+            {
+                await Task.Yield();
+            }
+            
+            // Debug.Log($"Fade Out Completed!");
+        }
+        
+        #endregion
     }
 }

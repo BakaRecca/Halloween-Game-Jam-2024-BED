@@ -103,7 +103,7 @@ namespace SaturdaySimulator
             Debug.Log("OnContinueClicked");
             _continueButton.interactable = false;
             
-            Locator.Scene.LoadScene(_nextScene);
+            Locator.Scene.Load(_nextScene);
         }
     
         #endregion

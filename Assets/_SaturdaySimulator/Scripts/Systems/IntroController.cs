@@ -2,7 +2,9 @@ using System.Threading.Tasks;
 using DG.Tweening;
 using DG.Tweening.Core;
 using DG.Tweening.Plugins.Options;
+using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -63,10 +65,8 @@ namespace SaturdaySimulator
             _startAction = _startActionRef.ToInputAction();
         }
     
-        private async void Start()
+        private void Start()
         {
-            // await Task.Delay(100);
-        
             _titleInY = _gameTitleLabel.anchoredPosition.y;
             _titleOutY = _gameTitleLabel.sizeDelta.y * SizeMarginScale;
         
@@ -80,11 +80,10 @@ namespace SaturdaySimulator
             
             _canvas.enabled = true;
             
-            // await Task.Delay(100);
+            _gameTitleLabel.anchoredPosition = new Vector2(_gameTitleLabel.anchoredPosition.x, _titleOutY);
+            _gameDescriptionLabel.anchoredPosition = new Vector2(_gameDescriptionLabel.anchoredPosition.x, -_descriptionOutY);
 
-            // Locator.Scene.SceneLoaded += FadeIn;
-            
-            FadeIn();
+            Locator.Scene.SceneLoaded += FadeIn;
         }
 
         private void OnDestroy()
@@ -95,6 +94,7 @@ namespace SaturdaySimulator
             Locator.Scene.SceneLoaded -= FadeIn;
         
             _tweener?.Kill();
+            _colorTweener?.Kill();
             _seq?.Kill();
         }
 
@@ -111,14 +111,14 @@ namespace SaturdaySimulator
             }
         }
 
-        private async void FadeIn()
+        private void FadeIn()
         {
-            Debug.Log($"{name} - Fade In");
+            // Debug.Log($"{name} - Fade In");
             
             _gameTitleLabel.anchoredPosition = new Vector2(_gameTitleLabel.anchoredPosition.x, _titleOutY);
             _gameDescriptionLabel.anchoredPosition = new Vector2(_gameDescriptionLabel.anchoredPosition.x, -_descriptionOutY);
-        
-            await Task.Delay(500);
+
+            _inTime = Time.unscaledTime;
             
             _tweener?.Kill();
             _seq?.Kill();
@@ -129,15 +129,21 @@ namespace SaturdaySimulator
                      _gameDescriptionLabel.DOAnchorPosY(_descriptionInY, 1.0f).SetEase(Ease.InOutSine))
                 .SetUpdate(true).OnComplete(DoneIn);
         }
+
+        private float _inTime;
     
         private async void FadeOut()
         {
-            Debug.Log($"{name} - Fade Out");
+            // Debug.Log($"{name} - Fade Out");
             
             _startAction.performed -= PressStart;
             _startAction.Disable();
             
-            await Task.Delay(100);
+            EventSystem.current.SetSelectedGameObject(null);
+
+            // int milli = (int)((Time.unscaledTime - _inTime) * 1000);
+            // if (milli > 0)
+            //     await Task.Delay(milli);
         
             _gameTitleLabel.anchoredPosition = new Vector2(_gameTitleLabel.anchoredPosition.x, _titleInY);
             _gameDescriptionLabel.anchoredPosition = new Vector2(_gameDescriptionLabel.anchoredPosition.x, _descriptionInY);
@@ -154,11 +160,20 @@ namespace SaturdaySimulator
                      _rootCanvasGroup.DOFade(0f, _fadeOutDuration))
                 .SetUpdate(true).OnComplete(DoneOut);
         }
-    
+
+        private Tweener _colorTweener;
+        
         private void DoneIn()
         {
             _startAction.performed += PressStart;
             _startAction.Enable();
+            
+            _tweener?.Kill();
+            _colorTweener?.Kill();
+
+            var text = _startButton.GetComponentInChildren<TextMeshProUGUI>();
+
+            _colorTweener = text.DOFade(1f, 0.5f).SetUpdate(true).SetLoops(-1, LoopType.Yoyo);
         }
     
         private void DoneOut()

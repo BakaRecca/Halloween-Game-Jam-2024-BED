@@ -153,7 +153,7 @@ namespace SaturdaySimulator
     
         private void OnRetryButtonClicked()
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            Locator.Scene.Reload();
         }
     
         private void OnSettingsButtonClicked()
@@ -164,7 +164,7 @@ namespace SaturdaySimulator
         private void OnMainMenuButtonClicked()
         {
             _mainMenuButton.interactable = false;
-            Locator.Scene.LoadScene(SceneType.MainMenu);
+            Locator.Scene.Load(SceneType.MainMenu);
         }
     
         #endregion
