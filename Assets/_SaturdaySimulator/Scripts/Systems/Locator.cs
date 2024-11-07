@@ -7,6 +7,16 @@ namespace SaturdaySimulator
         public static GameManager Game { get; private set; }
         public static AudioController Audio { get; private set; }
         public static GameObject Player { get; private set; }
+        
+        public static GameSettings GameSettings { get; private set; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void Initialize()
+        {
+            // Debug.Log($"[{nameof(Locator)}] Initializing...");
+            GameSettings = new GameSettings();
+            // Debug.Log($"[{nameof(Locator)}] Initialized!");
+        }
 
         public static void ProvideGame(GameManager game)
         {

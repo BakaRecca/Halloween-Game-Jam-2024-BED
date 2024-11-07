@@ -1,30 +1,32 @@
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace SaturdaySimulator
 {
-    public class SettingsMenu : MonoBehaviour
+    public class SettingsMenu : Menu
     {
-        // [Header("References")]
-        // [SerializeField] private InputActionReference _pauseActionReference;
-    
-        [Header("UI")]
-        [SerializeField] private Selectable _firstSelected;
+        #region Variables
+        
+        [Header("References")]
+        [SerializeField] private InputActionReference _returnActionReference;
+        [SerializeField] private Menu _previousMenu;
     
         [Header("UI Elements")]
-        // [SerializeField] private Button _resumeButton;
-        // [SerializeField] private Button _retryButton;
-        // [SerializeField] private Button _settingsButton;
+        [SerializeField] private Slider _masterVolumeSlider;
+        [SerializeField] private Slider _musicVolumeSlider;
+        [SerializeField] private Slider _sfxVolumeSlider;
         [SerializeField] private Button _returnButton;
         
-        private Canvas _canvas;
-        
         private GameObject _previousSelected;
-    
-        // private InputAction _pauseAction;
-    
-        // private GameManager Game => Locator.Game;
+        
+        private InputAction _returnAction;
+        
+        private static GameSettings Settings => Locator.GameSettings;
+        
+        #endregion
 
         #region Unity Event Functions
     
@@ -32,50 +34,91 @@ namespace SaturdaySimulator
         {
             Initialize();
         }
-    
-        private void Start()
-        {
-        }
 
         private void OnDestroy()
         {
-            // _pauseAction.performed -= OnPauseAction;
+            _returnAction.performed -= OnReturnAction;
+            
+            _masterVolumeSlider.onValueChanged.RemoveListener(MasterVolumeSliderValueChanged);
+            _musicVolumeSlider.onValueChanged.RemoveListener(MusicVolumeSliderValueChanged);
+            _sfxVolumeSlider.onValueChanged.RemoveListener(SFXVolumeSliderValueChanged);
         }
-    
+
+        private void OnApplicationQuit()
+        {
+            Settings.Save();
+        }
+
         #endregion
 
         #region Initializaton
 
-        private void Initialize()
+        protected override void Initialize()
         {
-            _canvas = GetComponentInChildren<Canvas>(true);
-            // _canvas.enabled = false;
-            _canvas.gameObject.SetActive(false);
+            base.Initialize();
             
-            // _pauseAction = _pauseActionReference.ToInputAction();
+            // Input
+            _returnAction = _returnActionReference.ToInputAction();
         
+            // Sliders
+            _masterVolumeSlider.onValueChanged.AddListener(MasterVolumeSliderValueChanged);
+            _musicVolumeSlider.onValueChanged.AddListener(MusicVolumeSliderValueChanged);
+            _sfxVolumeSlider.onValueChanged.AddListener(SFXVolumeSliderValueChanged);
+            
+            _masterVolumeSlider.SetValueWithoutNotify(Settings.MasterVolume * 10);
+            _musicVolumeSlider.SetValueWithoutNotify(Settings.MusicVolume * 10);
+            _sfxVolumeSlider.SetValueWithoutNotify(Settings.SFXVolume * 10);
+            
             // Buttons
             _returnButton.onClick.AddListener(OnReturnButtonClicked);
         }
-    
+
+        private void MasterVolumeSliderValueChanged(float value)
+        {
+            Settings.SetAudioVolume(AudioController.MixerType.Master, value / 10f);
+            // Debug.Log($"Master volume changed to: {value / 10f}");
+        }
+        
+        private void MusicVolumeSliderValueChanged(float value)
+        {
+            Settings.SetAudioVolume(AudioController.MixerType.Music, value / 10f);
+            // Debug.Log($"Music volume changed to: {value / 10f}");
+        }
+
+        private void SFXVolumeSliderValueChanged(float value)
+        {
+            Settings.SetAudioVolume(AudioController.MixerType.SFX, value / 10f);
+            // Debug.Log($"SFX volume changed to: {value / 10f}");
+        }
+
         #endregion
 
-        #region Logic
+        #region IMenuService
         
-        public void OpenMenu()
+        public override async void OpenMenu()
         {
-            // _canvas.enabled = true;
-            _canvas.gameObject.SetActive(true);
+            // Debug.Log($"{name} - Opening Menu");
+            
+            base.OpenMenu();
             
             _previousSelected = EventSystem.current.currentSelectedGameObject;
             
             EventSystem.current.SetSelectedGameObject(_firstSelected.gameObject);
+            
+            await Task.Yield();
+            
+            _returnAction.performed += OnReturnAction;
+            _returnAction.Enable();
         }
 
-        private void CloseMenu()
+        public override void CloseMenu()
         {
-            // _canvas.enabled = false;
-            _canvas.gameObject.SetActive(false);
+            // Debug.Log($"{name} - Closing Menu");
+            
+            _returnAction.performed -= OnReturnAction;
+            _returnAction.Disable();
+            
+            base.CloseMenu();
             
             EventSystem.current.SetSelectedGameObject(_previousSelected);
         }
@@ -83,11 +126,27 @@ namespace SaturdaySimulator
         #endregion
 
         #region Events
+        
+        #region Input
+
+        private void OnReturnAction(InputAction.CallbackContext ctx)
+        {
+            // Debug.Log("OnReturnAction Performed");
+            if (_canvas.gameObject.activeSelf)
+            {
+                OnReturnButtonClicked();
+            }
+        }
+    
+        #endregion
 
         #region Buttons
     
         private void OnReturnButtonClicked()
         {
+            if (_previousMenu != null)
+                _previousMenu.OpenMenu();
+            
             CloseMenu();
         }
     

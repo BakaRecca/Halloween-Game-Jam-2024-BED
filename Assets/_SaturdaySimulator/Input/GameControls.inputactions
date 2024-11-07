@@ -304,7 +304,7 @@
                     "name": "Cancel",
                     "type": "Button",
                     "id": "f50c8e7a-0fbc-46ce-8fa1-86dd6bce6df9",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false

@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -7,13 +8,15 @@ using UnityEngine.UI;
 
 namespace SaturdaySimulator
 {
-    public class PauseMenu : MonoBehaviour
+    public class PauseMenu : Menu
     {
+        #region Variables
+        
         [Header("References")]
         [SerializeField] private InputActionReference _pauseActionReference;
-    
+
         [Header("UI")]
-        [SerializeField] private Selectable _firstSelected;
+        [SerializeField] private Selectable _firstSelectedDefault;
     
         [Header("UI Elements")]
         [SerializeField] private Button _resumeButton;
@@ -21,11 +24,11 @@ namespace SaturdaySimulator
         [SerializeField] private Button _settingsButton;
         [SerializeField] private Button _mainMenuButton;
         
-        private Canvas _canvas;
-    
         private InputAction _pauseAction;
     
         private GameManager Game => Locator.Game;
+        
+        #endregion
 
         #region Unity Event Functions
     
@@ -50,12 +53,11 @@ namespace SaturdaySimulator
 
         #region Initializaton
 
-        private void Initialize()
+        protected override void Initialize()
         {
-            _canvas = GetComponentInChildren<Canvas>(true);
-            // _canvas.enabled = true;
-            _canvas.gameObject.SetActive(false);
+            base.Initialize();
             
+            // Input
             _pauseAction = _pauseActionReference.ToInputAction();
         
             // Buttons
@@ -67,55 +69,76 @@ namespace SaturdaySimulator
     
         #endregion
 
-        #region Logic
+        #region IMenuService
 
-        public void OpenMenu()
+        public override async void OpenMenu()
         {
-            Game.ChangeState(GameManager.GameState.Menu);
-        
-            // _canvas.enabled = true;
-            _canvas.gameObject.SetActive(true);
+            // Debug.Log($"{name} - Opening Menu");
+
+            base.OpenMenu();
+            
             EventSystem.current.SetSelectedGameObject(_firstSelected.gameObject);
+
+            if (_firstSelected == _firstSelectedDefault) 
+                return;
+            
+            // Re-open menu
+            await Task.Yield();
+                
+            _pauseAction.performed += OnPauseAction;
+            _pauseAction.Enable();
         }
 
-        private void CloseMenu()
+        private void CloseMenu(bool saveSelection)
         {
-            // _canvas.enabled = false;
-            _canvas.gameObject.SetActive(false);
-        
-            Game.ChangeState(GameManager.GameState.Playing);
+            if (saveSelection)
+            {
+                // Debug.Log($"{name} - Closing \"Hides\" Menu");
+                _firstSelected = EventSystem.current.currentSelectedGameObject.GetComponent<Selectable>();
+                
+                _pauseAction.performed -= OnPauseAction;
+                _pauseAction.Disable();
+            }
+            else
+            {
+                // Debug.Log($"{name} - Closing Menu");
+                _firstSelected = _firstSelectedDefault;
+                Game.ChangeState(GameManager.GameState.Playing);
+            }
+            
+            base.CloseMenu();
         }
 
         #endregion
 
         #region Events
 
-        #region Input
-    
         private void OnGameStateChanged(GameManager.GameState state)
         {
             if (state == GameManager.GameState.Playing || state == GameManager.GameState.Menu)
             {
                 _pauseAction.performed -= OnPauseAction;
                 _pauseAction.performed += OnPauseAction;
-                // _pauseAction.Enable();
+                _pauseAction.Enable();
                 // Debug.Log($"Pause action enabled");
             }
             else
             {
                 _pauseAction.performed -= OnPauseAction;
-                // _pauseAction.Disable();
+                _pauseAction.Disable();
                 // Debug.Log($"Pause action disabled");
             }
         }
+        
+        #region Input
 
         private void OnPauseAction(InputAction.CallbackContext obj)
         {
-            Debug.Log("OnPauseAction Performed");
+            // Debug.Log("OnPauseAction Performed");
         
             if (_canvas.gameObject.activeInHierarchy)
-                CloseMenu();
-            else
+                CloseMenu(false);
+            else if (Game.CurrentState == GameManager.GameState.Playing)
                 OpenMenu();
         }
     
@@ -125,7 +148,7 @@ namespace SaturdaySimulator
 
         private void OnResumeButtonClicked()
         {
-            CloseMenu();
+            CloseMenu(false);
         }
     
         private void OnRetryButtonClicked()
@@ -135,7 +158,7 @@ namespace SaturdaySimulator
     
         private void OnSettingsButtonClicked()
         {
-            _canvas.gameObject.SetActive(false);
+            CloseMenu(true);
         }
     
         private void OnMainMenuButtonClicked()

@@ -5098,6 +5098,18 @@ PrefabInstance:
       propertyPath: m_MaxValue
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 7957778168339685418, guid: 3529aaf5f07214fa7ba6c05e6fe7a913, type: 3}
+      propertyPath: m_Navigation.m_Mode
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7957778168339685418, guid: 3529aaf5f07214fa7ba6c05e6fe7a913, type: 3}
+      propertyPath: m_Navigation.m_SelectOnUp
+      value: 
+      objectReference: {fileID: 1314601498}
+    - target: {fileID: 7957778168339685418, guid: 3529aaf5f07214fa7ba6c05e6fe7a913, type: 3}
+      propertyPath: m_Navigation.m_SelectOnDown
+      value: 
+      objectReference: {fileID: 2063062177}
     - target: {fileID: 8594091534338374973, guid: 3529aaf5f07214fa7ba6c05e6fe7a913, type: 3}
       propertyPath: m_SizeDelta.x
       value: 52.37
@@ -6746,6 +6758,18 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2231978025183563945, guid: 0eb5775688b234fbb9f67f42bf3e759e, type: 3}
+      propertyPath: m_Navigation.m_Mode
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2231978025183563945, guid: 0eb5775688b234fbb9f67f42bf3e759e, type: 3}
+      propertyPath: m_Navigation.m_SelectOnUp
+      value: 
+      objectReference: {fileID: 6385860886303856535}
+    - target: {fileID: 2231978025183563945, guid: 0eb5775688b234fbb9f67f42bf3e759e, type: 3}
+      propertyPath: m_Navigation.m_SelectOnDown
+      value: 
+      objectReference: {fileID: 1014354403}
+    - target: {fileID: 2231978025183563945, guid: 0eb5775688b234fbb9f67f42bf3e759e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -6754,23 +6778,51 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2231978025183563945, guid: 0eb5775688b234fbb9f67f42bf3e759e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2231978025183563945, guid: 0eb5775688b234fbb9f67f42bf3e759e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1529183201}
+    - target: {fileID: 2231978025183563945, guid: 0eb5775688b234fbb9f67f42bf3e759e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1694286078}
     - target: {fileID: 2231978025183563945, guid: 0eb5775688b234fbb9f67f42bf3e759e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2231978025183563945, guid: 0eb5775688b234fbb9f67f42bf3e759e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2231978025183563945, guid: 0eb5775688b234fbb9f67f42bf3e759e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OpenMenu
+      value: ReOpenMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 2231978025183563945, guid: 0eb5775688b234fbb9f67f42bf3e759e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: set_name
       objectReference: {fileID: 0}
     - target: {fileID: 2231978025183563945, guid: 0eb5775688b234fbb9f67f42bf3e759e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: SaturdaySimulator.PauseMenu, SaturdaySimulator
       objectReference: {fileID: 0}
     - target: {fileID: 2231978025183563945, guid: 0eb5775688b234fbb9f67f42bf3e759e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2231978025183563945, guid: 0eb5775688b234fbb9f67f42bf3e759e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
+      value: SSASS
+      objectReference: {fileID: 0}
+    - target: {fileID: 2231978025183563945, guid: 0eb5775688b234fbb9f67f42bf3e759e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2231978025183563945, guid: 0eb5775688b234fbb9f67f42bf3e759e, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 4009227937838232988, guid: 0eb5775688b234fbb9f67f42bf3e759e, type: 3}
@@ -7513,8 +7565,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 677fd6762fa0843d9ac68cb44d7f4ae6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _pauseActionReference: {fileID: 6752351646549265998, guid: d2502e6f840ec4be2bb8232eaebb91c3, type: 3}
   _firstSelected: {fileID: 1331862342}
+  _pauseActionReference: {fileID: 6752351646549265998, guid: d2502e6f840ec4be2bb8232eaebb91c3, type: 3}
+  _firstSelectedDefault: {fileID: 1331862342}
   _resumeButton: {fileID: 1331862342}
   _retryButton: {fileID: 295144621}
   _settingsButton: {fileID: 124011083}
@@ -8295,6 +8348,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6872557942118760330, guid: 3bb926267781542ca93cd07c95e0ee47, type: 3}
   m_PrefabInstance: {fileID: 1689120635}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1694286078 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3495278462247228009, guid: 3529aaf5f07214fa7ba6c05e6fe7a913, type: 3}
+  m_PrefabInstance: {fileID: 6385860886303856533}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1696686927
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8580,6 +8638,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: '[Audio]'
       objectReference: {fileID: 0}
+    - target: {fileID: 9098426289707189266, guid: 2b8fff4f784b54d328e9bc1215baf406, type: 3}
+      propertyPath: _audioMixer
+      value: 
+      objectReference: {fileID: 24100000, guid: bdf88717350464653b91c0531b6851e8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9343,6 +9405,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _firstSelected: {fileID: 1014354403}
+  _returnActionReference: {fileID: 897514839120821607, guid: d2502e6f840ec4be2bb8232eaebb91c3, type: 3}
+  _previousMenu: {fileID: 1529183201}
+  _masterVolumeSlider: {fileID: 1014354403}
+  _musicVolumeSlider: {fileID: 2063062177}
+  _sfxVolumeSlider: {fileID: 6385860886303856535}
   _returnButton: {fileID: 1314601498}
 --- !u!1 &2003047732
 GameObject:
@@ -9458,6 +9525,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 373598129485734781, guid: 3b48eccc10a91476882ed2d2f921f20d, type: 3}
   m_PrefabInstance: {fileID: 2036202333}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2063062177 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7957778168339685418, guid: 3529aaf5f07214fa7ba6c05e6fe7a913, type: 3}
+  m_PrefabInstance: {fileID: 1759032412}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2081143903
 GameObject:
   m_ObjectHideFlags: 0
@@ -9906,6 +9984,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4357893881155206656, guid: 3529aaf5f07214fa7ba6c05e6fe7a913, type: 3}
   m_PrefabInstance: {fileID: 6385860886303856533}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6385860886303856535 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7957778168339685418, guid: 3529aaf5f07214fa7ba6c05e6fe7a913, type: 3}
+  m_PrefabInstance: {fileID: 6385860886303856533}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1694286078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &8630020698338959806
 PrefabInstance:
   m_ObjectHideFlags: 0

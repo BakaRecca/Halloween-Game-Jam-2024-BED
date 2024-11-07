@@ -81,7 +81,15 @@ AudioMixerController:
   m_SuspendThreshold: -80
   m_EnableSuspend: 1
   m_UpdateMode: 0
-  m_ExposedParameters: []
+  m_ExposedParameters:
+  - guid: ccee4a5029707443e82b9bc62ac98a3e
+    name: MasterVolume
+  - guid: 2d3866cebefe94bc7adf7659ba470f85
+    name: MusicVolume
+  - guid: 65da86af09a7d4a06b4e9a97dae1467f
+    name: SFXVolume
+  - guid: e866a67e5249347e5baa2d2919cb7d01
+    name: SystemVolume
   m_AudioMixerGroupViews:
   - guids:
     - 6fab9737df5af46088979d1dc6a07441
