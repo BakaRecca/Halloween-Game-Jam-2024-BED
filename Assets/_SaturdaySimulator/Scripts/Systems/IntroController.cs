@@ -25,17 +25,17 @@ namespace SaturdaySimulator
     
         [Header("Settings")]
         [SerializeField] private float _fadeOutDuration = 0.5f;
-        [SerializeField] private float _bounceInDuration = 0.5f;
-        [SerializeField] private float _bounceOutDuration = 0.5f;
+        [SerializeField] private float _bounceInDuration = 0.75f;
+        [SerializeField] private float _bounceOutDuration = 0.75f;
     
         private Canvas _canvas;
 
         // [SerializeField]
-        private float _titleInY = 16;
+        private float _titleInY = 32;
         // [SerializeField]
         private float _titleOutY;
     
-        private float _descriptionInY = 16;
+        private float _descriptionInY = 32;
         // [SerializeField]
         private float _descriptionOutY;
 
@@ -118,7 +118,7 @@ namespace SaturdaySimulator
             _gameTitleLabel.anchoredPosition = new Vector2(_gameTitleLabel.anchoredPosition.x, _titleOutY);
             _gameDescriptionLabel.anchoredPosition = new Vector2(_gameDescriptionLabel.anchoredPosition.x, -_descriptionOutY);
         
-            await Task.Delay(100);
+            await Task.Delay(500);
             
             _tweener?.Kill();
             _seq?.Kill();
@@ -126,7 +126,7 @@ namespace SaturdaySimulator
             _seq.Append(
                      _gameTitleLabel.DOAnchorPosY(_titleInY, _bounceInDuration).SetEase(Ease.OutBounce))
                 .Append(
-                     _gameDescriptionLabel.DOAnchorPosY(_descriptionInY, 0.5f))
+                     _gameDescriptionLabel.DOAnchorPosY(_descriptionInY, 1.0f).SetEase(Ease.InOutSine))
                 .SetUpdate(true).OnComplete(DoneIn);
         }
     
@@ -140,7 +140,7 @@ namespace SaturdaySimulator
             await Task.Delay(100);
         
             _gameTitleLabel.anchoredPosition = new Vector2(_gameTitleLabel.anchoredPosition.x, _titleInY);
-            _gameDescriptionLabel.anchoredPosition = new Vector2(_gameDescriptionLabel.anchoredPosition.x, _descriptionOutY);
+            _gameDescriptionLabel.anchoredPosition = new Vector2(_gameDescriptionLabel.anchoredPosition.x, _descriptionInY);
             _startButton.gameObject.SetActive(false);
         
             _tweener?.Kill();
@@ -148,8 +148,8 @@ namespace SaturdaySimulator
             _seq = DOTween.Sequence();
             _seq.Append(
                      _gameTitleLabel.DOAnchorPosY(_titleOutY, _bounceOutDuration).SetEase(Ease.InBack))
-                 // .Append(
-                 //      _gameDescriptionLabel.DOAnchorPosY(-_descriptionOutY, 0.5f))
+                 .Append(
+                      _gameDescriptionLabel.DOAnchorPosY(-_descriptionOutY, 0.5f)).SetEase(Ease.InOutSine)
                 .Append(
                      _rootCanvasGroup.DOFade(0f, _fadeOutDuration))
                 .SetUpdate(true).OnComplete(DoneOut);

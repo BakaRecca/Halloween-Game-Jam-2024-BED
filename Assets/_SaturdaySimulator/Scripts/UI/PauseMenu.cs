@@ -163,7 +163,8 @@ namespace SaturdaySimulator
     
         private void OnMainMenuButtonClicked()
         {
-            throw new NotImplementedException();
+            _mainMenuButton.interactable = false;
+            Locator.Scene.LoadScene(SceneType.MainMenu);
         }
     
         #endregion

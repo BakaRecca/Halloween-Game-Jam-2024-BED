@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -22,8 +23,8 @@ namespace SaturdaySimulator
         
         protected Canvas _canvas;
         
-        protected const int CloseDelayMilli = 10;
-        protected const int OpenDelayMilli = 10;
+        protected const int CloseDelayMilli = 100;
+        protected const int OpenDelayMilli = 100;
 
         protected virtual void Initialize()
         {
@@ -39,10 +40,13 @@ namespace SaturdaySimulator
             PlaySound(_openSound);
         }
 
-        public virtual void CloseMenu()
+        public virtual async void CloseMenu()
         {
-            _canvas.gameObject.SetActive(false);
             PlaySound(_closeSound);
+            
+            await Task.Delay(CloseDelayMilli);
+            
+            _canvas.gameObject.SetActive(false);
         }
         
         private void PlaySound(AudioClip clip)
