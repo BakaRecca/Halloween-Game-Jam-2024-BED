@@ -7936,7 +7936,7 @@ MonoBehaviour:
   _decelerateTime: 0.15
   _velocity: {x: 0, y: 0}
   _maxJumps: 1
-  _jumpPower: 230
+  _jumpPower: 222
   _gravityUp: 64
   _gravityDown: 80
   _groundMask:
@@ -8638,10 +8638,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: '[Audio]'
       objectReference: {fileID: 0}
-    - target: {fileID: 9098426289707189266, guid: 2b8fff4f784b54d328e9bc1215baf406, type: 3}
-      propertyPath: _audioMixer
-      value: 
-      objectReference: {fileID: 24100000, guid: bdf88717350464653b91c0531b6851e8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

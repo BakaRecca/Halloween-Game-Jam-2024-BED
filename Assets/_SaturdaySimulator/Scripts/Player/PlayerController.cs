@@ -56,15 +56,6 @@ namespace SaturdaySimulator
 
             _moveAction = _moveActionRef.ToInputAction();
             _jumpAction = _jumpActionRef.ToInputAction();
-
-            SetupAudio();
-            
-            Game.StateChanged += OnGameStateChanged;
-            
-            _controller.Jumped += OnJumped;
-            _controller.Landed += OnLanded;
-            
-            
             
             _moveAction.performed += OnMove;
             _moveAction.canceled += OnMove;
@@ -80,7 +71,14 @@ namespace SaturdaySimulator
 
         private void Start()
         {
+            SetupAudio();
+            
             _footstepController.SetAudioSources(_audioSources);
+            
+            Game.StateChanged += OnGameStateChanged;
+            
+            _controller.Jumped += OnJumped;
+            _controller.Landed += OnLanded;
         }
 
         private void OnDestroy()

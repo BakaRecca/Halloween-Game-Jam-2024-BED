@@ -42,6 +42,7 @@ namespace SaturdaySimulator
             SFXVolume = PlayerPrefs.GetFloat(SFXVolumeKey, 0.8f);
             SystemVolume = PlayerPrefs.GetFloat(SystemVolumeKey, 0.8f);
             
+            Screen.SetResolution(1280, 720, true);
             // Debug.Log($"Loaded Game Settings");
         }
         
