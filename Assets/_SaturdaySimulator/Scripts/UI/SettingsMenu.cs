@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using Baka.Utilities;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -20,7 +21,7 @@ namespace SaturdaySimulator
         [SerializeField] private Slider _sfxVolumeSlider;
         [SerializeField] private Button _returnButton;
         
-        private GameObject _previousSelected;
+        [SerializeField, ReadOnly] private GameObject _previousSelected;
         
         private InputAction _returnAction;
         

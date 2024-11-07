@@ -18,14 +18,14 @@ namespace SaturdaySimulator
         {
             PlayerPrefs.SetInt(CoinsKey, Coins);
             
-            Debug.Log($"Saved Player Save");
+            // Debug.Log($"Saved Player Save");
         }
 
         private static void Load()
         {
             Coins = PlayerPrefs.GetInt(CoinsKey, 0);
             
-            Debug.Log($"Loaded Player Save");
+            // Debug.Log($"Loaded Player Save");
         }
     }
 }

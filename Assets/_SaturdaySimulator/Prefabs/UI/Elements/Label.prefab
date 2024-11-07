@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Get Dressed!
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: a37347b07fc3145d599de98d5a379e66, type: 2}
-  m_sharedMaterial: {fileID: 6801364372396448804, guid: a37347b07fc3145d599de98d5a379e66, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8e8de6e8a295544ceb6f9a4794e92398, type: 2}
+  m_sharedMaterial: {fileID: -5423512936453337812, guid: 8e8de6e8a295544ceb6f9a4794e92398, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
