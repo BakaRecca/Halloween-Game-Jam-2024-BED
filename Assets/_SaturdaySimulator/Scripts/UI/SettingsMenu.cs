@@ -47,6 +47,9 @@ namespace SaturdaySimulator
         private void OnApplicationQuit()
         {
             Settings.Save();
+            PlayerSave.Save();
+            
+            PlayerPrefs.Save();
         }
 
         #endregion

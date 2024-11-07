@@ -66,7 +66,7 @@ namespace SaturdaySimulator
             _moveAction.Enable();
             _jumpAction.Enable();
             
-            Locator.ProvidePlayer(gameObject);
+            // Locator.ProvidePlayer(gameObject);
         }
 
         private void Start()
@@ -99,7 +99,7 @@ namespace SaturdaySimulator
             _moveAction.Disable();
             _jumpAction.Disable();
             
-            Locator.ProvidePlayer(null);
+            // Locator.ProvidePlayer(null);
         }
 
         // private void OnEnable()

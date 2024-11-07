@@ -1,4 +1,6 @@
+using System;
 using System.Threading.Tasks;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -13,6 +15,9 @@ namespace SaturdaySimulator
         [SerializeField] private Menu _previousMenu;
     
         [Header("UI Elements")]
+        [SerializeField] private TMP_Text _timeText;
+        [SerializeField] private TMP_Text _coinBonusText;
+        [SerializeField] private TMP_Text _coinsTotalText;
         [SerializeField] private Button _continueButton;
         
         private static GameSettings Settings => Locator.GameSettings;
@@ -26,13 +31,14 @@ namespace SaturdaySimulator
             Initialize();
         }
 
-        private void OnDestroy()
+        private void Start()
         {
+            Locator.Game.StateChanged += OnGameStateChanged;
         }
 
-        private void OnApplicationQuit()
+        private void OnDestroy()
         {
-            Settings.Save();
+            Locator.Game.StateChanged -= OnGameStateChanged;
         }
 
         #endregion
@@ -57,6 +63,15 @@ namespace SaturdaySimulator
             
             base.OpenMenu();
             
+            // TODO: Make cool tween counter with values
+            
+            _timeText.text = Locator.Game.TimeTextFormated;
+            _coinBonusText.text = PlayerSave.BonusCoins.ToString();
+            _coinsTotalText.text = PlayerSave.Coins.ToString();
+            
+            PlayerSave.Coins += PlayerSave.BonusCoins;
+            PlayerSave.BonusCoins = 0;
+            
             EventSystem.current.SetSelectedGameObject(_firstSelected.gameObject);
             
             await Task.Yield();
@@ -72,6 +87,14 @@ namespace SaturdaySimulator
         #endregion
 
         #region Events
+        
+        private void OnGameStateChanged(GameManager.GameState state)
+        {
+            if (state == GameManager.GameState.Result)
+            {
+                OpenMenu();
+            }
+        }
 
         #region Buttons
     

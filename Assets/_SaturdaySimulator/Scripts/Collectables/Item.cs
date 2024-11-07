@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace SaturdaySimulator
@@ -5,6 +6,8 @@ namespace SaturdaySimulator
     [SelectionBase]
     public class Item : Collectable
     {
+        public static event Action<ItemType> Collected;
+        
         public enum ItemType
         {
             Coin,
@@ -22,6 +25,8 @@ namespace SaturdaySimulator
         
             // Call and do base.Collect from Collectable.cs after this override
             base.Collect(inventory);
+            
+            Collected?.Invoke(_type);
         }
     }
 }

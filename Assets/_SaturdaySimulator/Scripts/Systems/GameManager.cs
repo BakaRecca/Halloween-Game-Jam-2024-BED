@@ -1,4 +1,5 @@
 using System;
+using Baka.Utilities;
 using UnityEngine;
 
 namespace SaturdaySimulator
@@ -16,10 +17,15 @@ namespace SaturdaySimulator
             Menu,
             Result
         }
+        
         [SerializeField] private GameState _currentState;
 
         public GameState CurrentState => _currentState;
         public event Action<GameState> StateChanged;
+
+        [SerializeField, ReadOnly] private double _timer;
+        public double Timer => _timer;
+        public string TimeTextFormated => TimeSpan.FromSeconds(_timer).ToString(@"m\:ss\.ff");
         
         private GameState _validateState;
 
@@ -59,20 +65,22 @@ namespace SaturdaySimulator
             StateChanged?.Invoke(_currentState);
         }
 
-        private void Update()
+        private void FixedUpdate()
         {
             UpdateState();
         }
         
         private void UpdateState()
         {
-            _currentState = GetState();
+            // _currentState = GetState();
         
             switch (_currentState)
             {
                 case GameState.Intro:
+                    _timer = 0f;
                     break;
                 case GameState.Playing:
+                    _timer += Time.deltaTime;
                     break;
                 case GameState.Menu:
                     break;
@@ -83,10 +91,10 @@ namespace SaturdaySimulator
             }
         }
         
-        private GameState GetState()
-        {
-            return _currentState;
-        }
+        // private GameState GetState()
+        // {
+        //     return _currentState;
+        // }
 
         public void ChangeState(GameState newState)
         {
