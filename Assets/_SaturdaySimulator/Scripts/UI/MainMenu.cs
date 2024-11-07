@@ -87,6 +87,9 @@ namespace SaturdaySimulator
         private void OnPlayClicked()
         {
             Debug.Log("OnPlayClicked");
+            _playButton.interactable = false;
+            
+            Locator.Scene.LoadScene(SceneType.Game1_GetDressed);
         }
         
         private void OnCollectionClicked()

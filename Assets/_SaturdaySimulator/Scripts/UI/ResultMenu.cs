@@ -12,6 +12,7 @@ namespace SaturdaySimulator
         
         [Header("References")]
         [SerializeField] private Menu _previousMenu;
+        [SerializeField] private SceneType _nextScene;
     
         [Header("UI Elements")]
         [SerializeField] private TMP_Text _timeText;
@@ -19,7 +20,7 @@ namespace SaturdaySimulator
         [SerializeField] private TMP_Text _coinsTotalText;
         [SerializeField] private Button _continueButton;
         
-        private static GameSettings Settings => Locator.GameSettings;
+        private static GameSettings Settings => Locator.Settings;
         
         #endregion
 
@@ -100,6 +101,9 @@ namespace SaturdaySimulator
         private void OnContinueClicked()
         {
             Debug.Log("OnContinueClicked");
+            _continueButton.interactable = false;
+            
+            Locator.Scene.LoadScene(_nextScene);
         }
     
         #endregion

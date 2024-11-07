@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_SaturdaySimulator/Scenes/Main.unity
+    guid: 03bb5e230464e4a7494d813d9a1c0c5c
+  - enabled: 1
     path: Assets/_SaturdaySimulator/Scenes/Game01-Get_Dressed.unity
     guid: 6eb254bb5d8a949aaac955812b4e46bd
   m_configObjects:

@@ -17,7 +17,7 @@ namespace SaturdaySimulator
         
         public AudioSource SFXSourcePrefab => _sfxSourcePrefab;
         
-        private static GameSettings _settings => Locator.GameSettings;
+        private static GameSettings _settings => Locator.Settings;
 
         private void Awake()
         {

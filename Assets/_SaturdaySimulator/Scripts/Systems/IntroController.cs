@@ -54,15 +54,18 @@ namespace SaturdaySimulator
         {
             _canvas = GetComponentInChildren<Canvas>(true);
             
+            _tweener?.Kill();
+            _seq?.Kill();
+            
             _canvas.gameObject.SetActive(true);
-            _canvas.enabled = false;
+            // _canvas.enabled = false;
             
             _startAction = _startActionRef.ToInputAction();
         }
     
         private async void Start()
         {
-            await Task.Delay(100);
+            // await Task.Delay(100);
         
             _titleInY = _gameTitleLabel.anchoredPosition.y;
             _titleOutY = _gameTitleLabel.sizeDelta.y * SizeMarginScale;
@@ -76,7 +79,11 @@ namespace SaturdaySimulator
             _isInitialized = true;
             
             _canvas.enabled = true;
-        
+            
+            // await Task.Delay(100);
+
+            // Locator.Scene.SceneLoaded += FadeIn;
+            
             FadeIn();
         }
 
@@ -84,6 +91,8 @@ namespace SaturdaySimulator
         {
             _startAction.Disable();
             _startAction.performed -= PressStart;
+            
+            Locator.Scene.SceneLoaded -= FadeIn;
         
             _tweener?.Kill();
             _seq?.Kill();
@@ -102,11 +111,15 @@ namespace SaturdaySimulator
             }
         }
 
-        private void FadeIn()
+        private async void FadeIn()
         {
+            Debug.Log($"{name} - Fade In");
+            
             _gameTitleLabel.anchoredPosition = new Vector2(_gameTitleLabel.anchoredPosition.x, _titleOutY);
             _gameDescriptionLabel.anchoredPosition = new Vector2(_gameDescriptionLabel.anchoredPosition.x, -_descriptionOutY);
         
+            await Task.Delay(100);
+            
             _tweener?.Kill();
             _seq?.Kill();
             _seq = DOTween.Sequence();
@@ -117,10 +130,14 @@ namespace SaturdaySimulator
                 .SetUpdate(true).OnComplete(DoneIn);
         }
     
-        private void FadeOut()
+        private async void FadeOut()
         {
+            Debug.Log($"{name} - Fade Out");
+            
             _startAction.performed -= PressStart;
             _startAction.Disable();
+            
+            await Task.Delay(100);
         
             _gameTitleLabel.anchoredPosition = new Vector2(_gameTitleLabel.anchoredPosition.x, _titleInY);
             _gameDescriptionLabel.anchoredPosition = new Vector2(_gameDescriptionLabel.anchoredPosition.x, _descriptionOutY);

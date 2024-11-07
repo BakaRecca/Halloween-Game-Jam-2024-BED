@@ -4,27 +4,35 @@ namespace SaturdaySimulator
 {
     public static class Locator
     {
-        public static GameManager Game { get; private set; }
-        public static AudioController Audio { get; private set; }
-        // public static GameObject Player { get; private set; }
+        #region Variables
         
-        public static GameSettings GameSettings { get; private set; }
-        
+        public static SceneHandler Scene { get; private set; }
+        public static GameSettings Settings { get; private set; }
         public static PlayerSave PlayerSave { get; private set; }
+        public static AudioController Audio { get; private set; }
+        public static GameManager Game { get; private set; }
+        
+        #endregion
+
+        #region Initialize
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Initialize()
         {
             // Debug.Log($"[{nameof(Locator)}] Initializing...");
-            GameSettings = new GameSettings();
+            Settings = new GameSettings();
             PlayerSave = new PlayerSave();
             // Debug.Log($"[{nameof(Locator)}] Initialized!");
         }
+        
+        #endregion
 
-        public static void ProvideGame(GameManager game)
+        #region Providers
+        
+        public static void ProvideSceneLoader(SceneHandler sceneHandler)
         {
-            Game = game;
-            // Debug.Log($"Game provided! {Game.name}");
+            Scene = sceneHandler;
+            // Debug.Log($"SceneHandler provided! {Scene.name}");
         }
         
         public static void ProvideAudio(AudioController audio)
@@ -33,10 +41,12 @@ namespace SaturdaySimulator
             // Debug.Log($"Audio provided! {Audio.name}");
         }
 
-        // public static void ProvidePlayer(GameObject player)
-        // {
-        //     Player = player;
-        //     // Debug.Log(Player == null ? $"Player is removed from Locator!" : $"Player provided! {Player.name}");
-        // }
+        public static void ProvideGame(GameManager game)
+        {
+            Game = game;
+            // Debug.Log($"Game provided! {Game.name}");
+        }
+        
+        #endregion
     }
 }

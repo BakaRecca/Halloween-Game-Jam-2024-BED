@@ -25,7 +25,7 @@ namespace SaturdaySimulator
         
         private InputAction _returnAction;
         
-        private static GameSettings Settings => Locator.GameSettings;
+        private static GameSettings Settings => Locator.Settings;
         
         #endregion
 
