@@ -52,8 +52,8 @@ namespace SaturdaySimulator
 
         private void Initialize()
         {
-            _canvas = GetComponentInChildren<Canvas>();
-            // _canvas.enabled = false;
+            _canvas = GetComponentInChildren<Canvas>(true);
+            // _canvas.enabled = true;
             _canvas.gameObject.SetActive(false);
             
             _pauseAction = _pauseActionReference.ToInputAction();

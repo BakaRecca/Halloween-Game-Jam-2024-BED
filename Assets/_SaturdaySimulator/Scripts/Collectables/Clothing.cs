@@ -8,7 +8,7 @@ namespace SaturdaySimulator
         public enum ClothingType
         {
             Shirt,
-            Pants,
+            Shorts,
             Cap,
             SockLeft,
             SockRight

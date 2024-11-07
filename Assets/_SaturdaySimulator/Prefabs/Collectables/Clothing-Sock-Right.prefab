@@ -12,17 +12,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: Item_Sock
       objectReference: {fileID: 0}
+    - target: {fileID: 1160356261127867848, guid: 828aae4bb0e024102a9b73baf29f23aa, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: 828aae4bb0e024102a9b73baf29f23aa, type: 3}
       propertyPath: m_FlipX
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: 828aae4bb0e024102a9b73baf29f23aa, type: 3}
       propertyPath: m_Color.b
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: 828aae4bb0e024102a9b73baf29f23aa, type: 3}
       propertyPath: m_Color.g
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: 828aae4bb0e024102a9b73baf29f23aa, type: 3}
       propertyPath: m_Color.r
@@ -150,6 +154,10 @@ PrefabInstance:
       propertyPath: _clothingType
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 8981688193773876530, guid: 37c235d84e49047d6b9688ba66d8eadd, type: 3}
+      propertyPath: _effectPrefab
+      value: 
+      objectReference: {fileID: 2345963066812109755, guid: 9d99984ada6ac48649c43fe0b6a9e9f2, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

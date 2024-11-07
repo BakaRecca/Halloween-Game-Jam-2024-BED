@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Item_Shirt
       objectReference: {fileID: 0}
+    - target: {fileID: 1160356261127867848, guid: bee8ddc7cb8504008b1f98405c14c2f7, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: bee8ddc7cb8504008b1f98405c14c2f7, type: 3}
       propertyPath: m_SortingLayer
       value: 3
@@ -126,6 +130,10 @@ PrefabInstance:
       propertyPath: _clothingType
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8981688193773876530, guid: 37c235d84e49047d6b9688ba66d8eadd, type: 3}
+      propertyPath: _effectPrefab
+      value: 
+      objectReference: {fileID: 2345963066812109755, guid: cd1d29a2acd2f43d49212a6e69be50a3, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
