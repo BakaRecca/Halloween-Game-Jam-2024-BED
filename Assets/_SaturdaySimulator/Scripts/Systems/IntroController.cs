@@ -52,14 +52,17 @@ namespace SaturdaySimulator
 
         private void Awake()
         {
-            _canvas = GetComponentInChildren<Canvas>();
-            _canvas.enabled = true;
+            _canvas = GetComponentInChildren<Canvas>(true);
+            
+            _canvas.gameObject.SetActive(true);
+            _canvas.enabled = false;
+            
             _startAction = _startActionRef.ToInputAction();
         }
     
         private async void Start()
         {
-            await Task.Delay(10);
+            await Task.Delay(100);
         
             _titleInY = _gameTitleLabel.anchoredPosition.y;
             _titleOutY = _gameTitleLabel.sizeDelta.y * SizeMarginScale;
@@ -71,6 +74,8 @@ namespace SaturdaySimulator
             _startAction.performed += PressStart;
         
             _isInitialized = true;
+            
+            _canvas.enabled = true;
         
             FadeIn();
         }
