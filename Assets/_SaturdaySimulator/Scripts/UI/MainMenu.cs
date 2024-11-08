@@ -72,7 +72,7 @@ namespace SaturdaySimulator
 
         public override async void CloseMenu()
         {
-            await Task.Delay(100);
+            // await Task.Delay(100);
             // Debug.Log($"{name} - Closing Menu");
             
             base.CloseMenu();

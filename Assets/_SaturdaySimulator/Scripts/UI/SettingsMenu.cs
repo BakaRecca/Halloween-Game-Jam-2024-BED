@@ -109,7 +109,7 @@ namespace SaturdaySimulator
 
         #region IMenuService
         
-        public override async void OpenMenu()
+        public override void OpenMenu()
         {
             // Debug.Log($"{name} - Opening Menu");
             
@@ -119,7 +119,7 @@ namespace SaturdaySimulator
             
             EventSystem.current.SetSelectedGameObject(_firstSelected.gameObject);
             
-            await Task.Yield();
+            // await Task.Yield();
             
             _returnAction.performed += OnReturnAction;
             _returnAction.Enable();

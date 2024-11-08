@@ -1,4 +1,3 @@
-#if UNITY_EDITOR
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -11,6 +10,7 @@ namespace SaturdaySimulator
         
         [SerializeField] private InputActionReference _reloadAction;
 
+#if UNITY_EDITOR
         private void Awake()
         {
             if (_instance == null)
@@ -31,6 +31,6 @@ namespace SaturdaySimulator
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
+#endif
     }
 }
-#endif

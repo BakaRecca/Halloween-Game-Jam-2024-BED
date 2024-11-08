@@ -83,7 +83,7 @@ namespace SaturdaySimulator
                 return;
             
             // Re-open menu
-            await Task.Yield();
+            // await Task.Yield();
                 
             _pauseAction.performed += OnPauseAction;
             _pauseAction.Enable();

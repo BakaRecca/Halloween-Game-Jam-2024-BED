@@ -36,7 +36,10 @@ namespace SaturdaySimulator
             _canvas.gameObject.SetActive(false);
             
             _audioSource = GetComponent<AudioSource>();
-            
+        }
+
+        protected void InitAudio()
+        {
             var o = new GameObject("SFX");
             o.transform.SetParent(transform);
             o.transform.localPosition = Vector3.zero;
@@ -58,11 +61,11 @@ namespace SaturdaySimulator
             PlaySound(_openSound);
         }
 
-        public virtual async void CloseMenu()
+        public virtual void CloseMenu()
         {
             PlaySound(_closeSound);
             
-            await Task.Delay(CloseDelayMilli);
+            // await Task.Delay(CloseDelayMilli);
             
             _canvas.gameObject.SetActive(false);
         }

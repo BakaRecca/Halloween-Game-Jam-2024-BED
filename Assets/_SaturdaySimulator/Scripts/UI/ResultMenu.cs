@@ -45,6 +45,8 @@ namespace SaturdaySimulator
 
         private void Start()
         {
+            InitAudio();
+            
             Locator.Game.StateChanged += OnGameStateChanged;
         }
 
