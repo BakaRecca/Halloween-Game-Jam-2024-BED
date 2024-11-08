@@ -7,3 +7,5 @@ Collect your clothes and pick up coins along the way.
 * Movement
   * Left and Right
   * Jump
+
+Version 1.0
