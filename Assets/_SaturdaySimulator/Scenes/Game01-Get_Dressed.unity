@@ -3516,9 +3516,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0
-    width: 1
-    height: 1
+    y: 0.07037037
+    width: 0.11197917
+    height: 0.08333333
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -6522,6 +6522,10 @@ PrefabInstance:
     - target: {fileID: 5457520390755950618, guid: 8935d6837e12247fd9ab1fdc40395dd2, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -40.025
+      objectReference: {fileID: 0}
+    - target: {fileID: 6117690455685604911, guid: 8935d6837e12247fd9ab1fdc40395dd2, type: 3}
+      propertyPath: _bonusLevels
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 7607035237519775479, guid: 8935d6837e12247fd9ab1fdc40395dd2, type: 3}
       propertyPath: m_AnchorMax.y
