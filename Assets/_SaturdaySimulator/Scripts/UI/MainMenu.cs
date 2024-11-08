@@ -86,7 +86,7 @@ namespace SaturdaySimulator
     
         private void OnPlayClicked()
         {
-            Debug.Log("OnPlayClicked");
+            // Debug.Log("OnPlayClicked");
             _playButton.interactable = false;
             
             Locator.Scene.Load(SceneType.Game1_GetDressed);
@@ -105,14 +105,14 @@ namespace SaturdaySimulator
         
         private void OnSettingsClicked()
         {
-            Debug.Log("OnSettingsClicked");
+            // Debug.Log("OnSettingsClicked");
             _settingsMenu.OpenMenu();
             CloseMenu();
         }
 
         private void OnQuitClicked()
         {
-            Debug.Log("OnQuitClicked");
+            // Debug.Log("OnQuitClicked");
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #else

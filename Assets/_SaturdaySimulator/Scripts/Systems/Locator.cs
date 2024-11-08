@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 
 namespace SaturdaySimulator
@@ -23,6 +24,8 @@ namespace SaturdaySimulator
             Settings = new GameSettings();
             PlayerSave = new PlayerSave();
             // Debug.Log($"[{nameof(Locator)}] Initialized!");
+
+            DOTween.KillAll();
         }
         
         #endregion

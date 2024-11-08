@@ -54,12 +54,22 @@ namespace SaturdaySimulator
 
         private async void Start()
         {
+            var killed = DOTween.KillAll();
+            Debug.Log($"SceneHandler.Start - Killed: {killed} Tweens");
+            
             await FadeIn();
         }
 
         private void OnDestroy()
         {
             _tweener?.Kill();
+        }
+        
+        private void OnApplicationQuit()
+        {
+            var killed = DOTween.KillAll();
+            // var killed = DOTween.KillAll();
+            Debug.Log($"SceneHandler.OnApplicationQuit - Killed: {killed} Tweens");
         }
         
         #endregion
@@ -84,6 +94,8 @@ namespace SaturdaySimulator
 
             await FadeOut();
             
+            DOTween.KillAll();
+            
             SceneManager.LoadScene((int)scene);
         }
 
@@ -100,7 +112,7 @@ namespace SaturdaySimulator
         
         private async Task FadeIn()
         {
-            // Debug.Log($"Fade In {_fadeOutDuration}");
+            // Debug.Log($"Fade In {_canvasGroup != null}");
             
             _tweener?.Kill();
             

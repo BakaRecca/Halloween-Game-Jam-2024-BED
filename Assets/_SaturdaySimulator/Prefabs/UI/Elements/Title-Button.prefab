@@ -74,7 +74,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4279440147
+    rgba: 4284308829
   m_fontColor: {r: 0.3647059, g: 0.3647059, b: 0.3647059, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -145,15 +145,15 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7505118343562108374}
+  - component: {fileID: 3228288765535187497}
+  - component: {fileID: 4885234345578443005}
   - component: {fileID: 2415257468936557383}
   - component: {fileID: 4732022902505936652}
   - component: {fileID: 2945185933870645751}
   - component: {fileID: 3805054163670494328}
   - component: {fileID: 4866119648447682167}
   - component: {fileID: 3674960328442369083}
-  - component: {fileID: 3228288765535187497}
   - component: {fileID: 5857235857034063424}
-  - component: {fileID: 4885234345578443005}
   m_Layer: 5
   m_Name: Title-Button
   m_TagString: Untagged
@@ -181,6 +181,87 @@ RectTransform:
   m_AnchoredPosition: {x: 112, y: -8}
   m_SizeDelta: {x: 110, y: 16}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &3228288765535187497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4546361093424140842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40c6196b096fe4997a5e0a89a7660629, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _selectedSound: {fileID: 8300000, guid: 948b5e0b72247450d96c22a65843bdb9, type: 3}
+  _submitSound: {fileID: 8300000, guid: 00d55ddab0fdd455d9d68cb6ccd4ba95, type: 3}
+  _normalSize: {x: 110, y: 16}
+  _selectedSize: {x: 142, y: 16}
+  _normalColor: {r: 0.3647059, g: 0.3647059, b: 0.3647059, a: 1}
+  _selectedColor: {r: 0.07450981, g: 0.07450981, b: 0.07450981, a: 1}
+  _selectDuration: 0.25
+  _normalDuration: 0.25
+--- !u!114 &4885234345578443005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4546361093424140842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 9
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 3228288765535187497}
+          m_TargetAssemblyTypeName: ButtonAnimator, Assembly-CSharp
+          m_MethodName: OnSelected
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 10
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 3228288765535187497}
+          m_TargetAssemblyTypeName: ButtonAnimator, Assembly-CSharp
+          m_MethodName: OnDeselected
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 15
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 3228288765535187497}
+          m_TargetAssemblyTypeName: ButtonAnimator, Assembly-CSharp
+          m_MethodName: OnSubmit
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!222 &2415257468936557383
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -323,26 +404,6 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
---- !u!114 &3228288765535187497
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4546361093424140842}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 40c6196b096fe4997a5e0a89a7660629, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _selectedSound: {fileID: 8300000, guid: 948b5e0b72247450d96c22a65843bdb9, type: 3}
-  _submitSound: {fileID: 8300000, guid: 00d55ddab0fdd455d9d68cb6ccd4ba95, type: 3}
-  _normalSize: {x: 110, y: 16}
-  _selectedSize: {x: 142, y: 16}
-  _normalColor: {r: 0.3647059, g: 0.3647059, b: 0.3647059, a: 1}
-  _selectedColor: {r: 0.07450981, g: 0.07450981, b: 0.07450981, a: 1}
-  _selectDuration: 0.25
-  _normalDuration: 0.25
 --- !u!82 &5857235857034063424
 AudioSource:
   m_ObjectHideFlags: 0
@@ -440,64 +501,3 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &4885234345578443005
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4546361093424140842}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Delegates:
-  - eventID: 9
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 3228288765535187497}
-          m_TargetAssemblyTypeName: ButtonAnimator, Assembly-CSharp
-          m_MethodName: OnSelected
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-  - eventID: 10
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 3228288765535187497}
-          m_TargetAssemblyTypeName: ButtonAnimator, Assembly-CSharp
-          m_MethodName: OnDeselected
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-  - eventID: 15
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 3228288765535187497}
-          m_TargetAssemblyTypeName: ButtonAnimator, Assembly-CSharp
-          m_MethodName: OnSubmit
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2

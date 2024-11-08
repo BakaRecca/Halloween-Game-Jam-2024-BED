@@ -118,7 +118,7 @@ namespace SaturdaySimulator
             _gameTitleLabel.anchoredPosition = new Vector2(_gameTitleLabel.anchoredPosition.x, _titleOutY);
             _gameDescriptionLabel.anchoredPosition = new Vector2(_gameDescriptionLabel.anchoredPosition.x, -_descriptionOutY);
 
-            _inTime = Time.unscaledTime;
+            // _inTime = Time.unscaledTime;
             
             _tweener?.Kill();
             _seq?.Kill();
@@ -130,7 +130,7 @@ namespace SaturdaySimulator
                 .SetUpdate(true).OnComplete(DoneIn);
         }
 
-        private float _inTime;
+        // private float _inTime;
     
         private async void FadeOut()
         {

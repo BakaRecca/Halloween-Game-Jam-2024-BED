@@ -49,7 +49,7 @@ namespace SaturdaySimulator
             _canvas.gameObject.SetActive(false);
         }
         
-        private void PlaySound(AudioClip clip)
+        protected void PlaySound(AudioClip clip)
         {
             if (clip == null)
                 return;

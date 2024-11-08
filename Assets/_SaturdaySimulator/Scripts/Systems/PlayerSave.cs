@@ -6,6 +6,7 @@ namespace SaturdaySimulator
     {
         public static int Coins;
         public static int BonusCoins;
+        // public static int MaxLevelCoins;
         
         private const string CoinsKey = "Coins";
 

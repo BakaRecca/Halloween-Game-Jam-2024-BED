@@ -1,5 +1,6 @@
 using System;
 using Baka.Utilities;
+using DG.Tweening;
 using UnityEngine;
 
 namespace SaturdaySimulator
@@ -23,8 +24,8 @@ namespace SaturdaySimulator
         public GameState CurrentState => _currentState;
         public event Action<GameState> StateChanged;
 
-        [SerializeField, ReadOnly] private double _timer;
-        public double Timer => _timer;
+        [SerializeField, ReadOnly] private float _timer;
+        public float Timer => _timer;
         public string TimeTextFormated => TimeSpan.FromSeconds(_timer).ToString(@"m\:ss\.ff");
         
         private GameState _validateState;
@@ -102,6 +103,12 @@ namespace SaturdaySimulator
                 return;
             
             _currentState = newState;
+
+            // if (_currentState == GameState.Playing)
+            // {
+            //     // int tweensKilled = DOTween.KillAll();
+            //     Debug.Log($"Tweens killed: {DOTween.KillAll()}");
+            // }
             
             StateChanged?.Invoke(_currentState);
         }

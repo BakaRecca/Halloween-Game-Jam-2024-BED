@@ -5,12 +5,14 @@ using UnityEngine;
 
 namespace SaturdaySimulator
 {
-    public class CoinRandomizer : MonoBehaviour
+    public class CoinManager : MonoBehaviour
     {
         [Header("Settings")]
         [SerializeField] private int _amountOfCoins = 3;
         
         [SerializeField, ReadOnly] private List<Item> _coins;
+
+        public static int MaxAmountOfCoins { get; private set; }
 
         private void Awake()
         {
@@ -28,6 +30,8 @@ namespace SaturdaySimulator
         private void Start()
         {
             Randomize();
+
+            MaxAmountOfCoins = _amountOfCoins;
         }
 
         private void Randomize()
