@@ -850,6 +850,56 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "Remote",
+            "id": "e2ffb4d6-ff6f-4435-8f36-6f99dca8a2a5",
+            "actions": [
+                {
+                    "name": "Channel",
+                    "type": "Button",
+                    "id": "0ca3b0e8-2f88-41b9-be0f-49b179a8809a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "acc7857d-6a04-47f1-9c07-f9e6fb078f86",
+                    "path": "<Gamepad>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Channel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0bc3aed5-b022-4720-b4b9-d2cc810edff4",
+                    "path": "<Gamepad>/buttonEast",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Channel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "bc480d35-5f3c-4892-bf82-96a63fb7028e",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Channel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": []

@@ -2,7 +2,32 @@ fileFormatVersion: 2
 guid: af2758e4ff057a04e8fd49d29f4e0fb6
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Ad1
+    second: {fileID: 7400000, guid: 9b5e870fac44a4da5b6353015a96b129, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Cartoon
+    second: {fileID: 7400000, guid: 81e7fa2e6a034400d911b62c0a4008b8, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: News
+    second: {fileID: 7400000, guid: 8eb564a2ff13a4ab49baebe85edb11a9, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Static
+    second: {fileID: 7400000, guid: 4faa1db7c1bee45dca81a40a1aea0d31, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Test
+    second: {fileID: 7400000, guid: b7b1b0ddf2573445da2cf8d7441c896f, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 
@@ -97,7 +122,7 @@ ScriptedImporter:
     addSortingGroup: 1
     addShadowCasters: 0
   importFileNodeState: 1
-  platformSettingsDirtyTick: 638663506813714610
+  platformSettingsDirtyTick: 638666796082770050
   textureAssetName: 
   singleSpriteImportData:
   - name: 

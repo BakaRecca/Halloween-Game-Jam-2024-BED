@@ -2,7 +2,17 @@ fileFormatVersion: 2
 guid: 50f988863c3b14b4d872afbd7e1eb7b6
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Press
+    second: {fileID: 7400000, guid: 840cac267102c46cda191376ed8199f2, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Wait
+    second: {fileID: 7400000, guid: bf9676aea2996413ca684d55c7972927, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 
@@ -97,7 +107,7 @@ ScriptedImporter:
     addSortingGroup: 1
     addShadowCasters: 0
   importFileNodeState: 1
-  platformSettingsDirtyTick: 638663506813714610
+  platformSettingsDirtyTick: 638666795962640640
   textureAssetName: 
   singleSpriteImportData:
   - name: 

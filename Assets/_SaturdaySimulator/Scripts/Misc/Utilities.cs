@@ -39,5 +39,34 @@ namespace SaturdaySimulator
                 // list[j] = temp;
             }
         }
+        
+        public static void Shuffle<T>(this T[] array)
+        {
+            for (int i = array.Length - 1; i > 0; i--)
+            {
+                int j = Random.Range(0, i + 1);
+                (array[i], array[j]) = (array[j], array[i]);
+            }
+        }
+        
+        public static void Swap<T>(this T[] source, long index1, long index2)
+        {
+            (source[index1], source[index2]) = (source[index2], source[index1]);
+            // T temp = source[index1];
+            // source[index1] = source[index2];
+            // source[index2] = temp;
+        }
+        
+        // public static void reshuffle<T>(this T[] texts)
+        // {
+        //     // Knuth shuffle algorithm :: courtesy of Wikipedia :)
+        //     for (int t = 0; t < texts.Length; t++ )
+        //     {
+        //         T tmp = texts[t];
+        //         int r = Random.Range(t, texts.Length);
+        //         texts[t] = texts[r];
+        //         texts[r] = tmp;
+        //     }
+        // }
     }
 }
