@@ -873,7 +873,7 @@ MonoBehaviour:
   _coinBonusText: {fileID: 8766340209004737720}
   _coinsTotalText: {fileID: 6594629016915280469}
   _continueButton: {fileID: 5638726355137762092}
-  _maxColor: {r: 0, g: 1, b: 1, a: 1}
+  _maxColor: {r: 0.14901961, g: 0.4117647, b: 0.6666667, a: 1}
   _minBonusTime: 6
   _maxBonusTime: 20
   _bonusLevels: 5
