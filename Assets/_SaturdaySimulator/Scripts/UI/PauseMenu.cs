@@ -137,9 +137,15 @@ namespace SaturdaySimulator
             // Debug.Log("OnPauseAction Performed");
         
             if (_canvas.gameObject.activeInHierarchy)
+            {
                 CloseMenu(false);
+                Game.ChangeState(GameManager.GameState.Playing);
+            }
             else if (Game.CurrentState == GameManager.GameState.Playing)
+            {
                 OpenMenu();
+                Game.ChangeState(GameManager.GameState.Menu);
+            }
         }
     
         #endregion

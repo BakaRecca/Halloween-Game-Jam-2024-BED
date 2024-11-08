@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Threading.Tasks;
+using Baka.Audio;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -15,7 +16,7 @@ namespace SaturdaySimulator
         [Header("References")]
         [SerializeField] private Menu _previousMenu;
         [SerializeField] private SceneType _nextScene;
-        [SerializeField] private AudioClip _counterSound;
+        [SerializeField] private AudioData _counterSound;
     
         [Header("UI Elements")]
         [SerializeField] private TextMeshProUGUI _timeText;
@@ -68,7 +69,7 @@ namespace SaturdaySimulator
 
         #region IMenuService
         
-        public override async void OpenMenu()
+        public override void OpenMenu()
         {
             // Debug.Log($"{name} - Opening Menu");
             

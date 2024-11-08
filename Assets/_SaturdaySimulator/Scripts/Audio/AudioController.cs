@@ -9,6 +9,7 @@ namespace SaturdaySimulator
         private static AudioController _instance;
         
         [SerializeField] private AudioSource _sfxSourcePrefab;
+        [SerializeField] private AudioSource _systemSourcePrefab;
         [SerializeField] private AudioMixer _audioMixer;
 
         public AudioSource[] SFXSources { get; private set; }
@@ -16,6 +17,7 @@ namespace SaturdaySimulator
         private const int MaxSFXSources = 16;
         
         public AudioSource SFXSourcePrefab => _sfxSourcePrefab;
+        public AudioSource SystemSourcePrefab => _systemSourcePrefab;
         
         private static GameSettings _settings => Locator.Settings;
 

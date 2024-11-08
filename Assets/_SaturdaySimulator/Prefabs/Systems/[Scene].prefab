@@ -199,6 +199,7 @@ MonoBehaviour:
   _currentScene: 0
   _fadeInDuration: 1
   _fadeOutDuration: 1
+  _canvasGroup: {fileID: 4316664438806888113}
 --- !u!1 &1979272482223362896
 GameObject:
   m_ObjectHideFlags: 0

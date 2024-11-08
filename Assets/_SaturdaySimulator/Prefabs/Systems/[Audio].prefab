@@ -45,4 +45,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _sfxSourcePrefab: {fileID: 871413134288112173, guid: 97c90893d28584c138816fda597692a3, type: 3}
+  _systemSourcePrefab: {fileID: 3276944400671425285, guid: b29f9876067e2405a8c1a31ccaf5e52b, type: 3}
   _audioMixer: {fileID: 24100000, guid: bdf88717350464653b91c0531b6851e8, type: 2}

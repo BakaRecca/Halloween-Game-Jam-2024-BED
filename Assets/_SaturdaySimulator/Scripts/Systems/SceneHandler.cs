@@ -31,7 +31,7 @@ namespace SaturdaySimulator
         [SerializeField] private float _fadeOutDuration = 1f;
         
         private Tweener _tweener;
-        private CanvasGroup _canvasGroup;
+        [SerializeField] private CanvasGroup _canvasGroup;
         
         #endregion
 
@@ -49,7 +49,7 @@ namespace SaturdaySimulator
             
             DontDestroyOnLoad(gameObject);
             
-            _canvasGroup = GetComponentInChildren<CanvasGroup>(true);
+            // _canvasGroup = GetComponentInChildren<CanvasGroup>(true);
             
             Locator.ProvideSceneLoader(this);
         }

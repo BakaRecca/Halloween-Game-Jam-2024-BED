@@ -19,6 +19,7 @@ namespace SaturdaySimulator
         [SerializeField] private Slider _masterVolumeSlider;
         [SerializeField] private Slider _musicVolumeSlider;
         [SerializeField] private Slider _sfxVolumeSlider;
+        [SerializeField] private Slider _systemVolumeSlider;
         [SerializeField] private Button _returnButton;
         
         [SerializeField, ReadOnly] private GameObject _previousSelected;
@@ -43,6 +44,7 @@ namespace SaturdaySimulator
             _masterVolumeSlider.onValueChanged.RemoveListener(MasterVolumeSliderValueChanged);
             _musicVolumeSlider.onValueChanged.RemoveListener(MusicVolumeSliderValueChanged);
             _sfxVolumeSlider.onValueChanged.RemoveListener(SFXVolumeSliderValueChanged);
+            _systemVolumeSlider.onValueChanged.RemoveListener(SystemVolumeSliderValueChanged);
         }
 
         private void OnApplicationQuit()
@@ -68,10 +70,12 @@ namespace SaturdaySimulator
             _masterVolumeSlider.onValueChanged.AddListener(MasterVolumeSliderValueChanged);
             _musicVolumeSlider.onValueChanged.AddListener(MusicVolumeSliderValueChanged);
             _sfxVolumeSlider.onValueChanged.AddListener(SFXVolumeSliderValueChanged);
+            _systemVolumeSlider.onValueChanged.AddListener(SystemVolumeSliderValueChanged);
             
             _masterVolumeSlider.SetValueWithoutNotify(Settings.MasterVolume * 10);
             _musicVolumeSlider.SetValueWithoutNotify(Settings.MusicVolume * 10);
             _sfxVolumeSlider.SetValueWithoutNotify(Settings.SFXVolume * 10);
+            _systemVolumeSlider.SetValueWithoutNotify(Settings.SystemVolume * 10);
             
             // Buttons
             _returnButton.onClick.AddListener(OnReturnButtonClicked);
@@ -93,6 +97,12 @@ namespace SaturdaySimulator
         {
             Settings.SetAudioVolume(AudioController.MixerType.SFX, value / 10f);
             // Debug.Log($"SFX volume changed to: {value / 10f}");
+        }
+        
+        private void SystemVolumeSliderValueChanged(float value)
+        {
+            Settings.SetAudioVolume(AudioController.MixerType.System, value / 10f);
+            // Debug.Log($"System volume changed to: {value / 10f}");
         }
 
         #endregion

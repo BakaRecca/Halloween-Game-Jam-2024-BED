@@ -867,7 +867,7 @@ MonoBehaviour:
   _closeSound: {fileID: 0}
   _previousMenu: {fileID: 0}
   _nextScene: 0
-  _counterSound: {fileID: 8300000, guid: 749e8f0e0bca245e4abdb8f63f162713, type: 3}
+  _counterSound: {fileID: 11400000, guid: b61fe125bf93a4132ab5648355c8951d, type: 2}
   _timeText: {fileID: 4404127233241008643}
   _timeBonusText: {fileID: 5681834164266845805}
   _coinBonusText: {fileID: 8766340209004737720}

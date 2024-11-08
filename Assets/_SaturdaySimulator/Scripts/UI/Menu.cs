@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using Baka.Audio;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -20,7 +21,10 @@ namespace SaturdaySimulator
         [SerializeField] private AudioClip _closeSound;
 
         private AudioSource _audioSource;
-        
+        private AudioSource[] _audioSources;
+
+        private const int MaxAudioSources = 8;
+
         protected Canvas _canvas;
         
         protected const int CloseDelayMilli = 100;
@@ -32,6 +36,20 @@ namespace SaturdaySimulator
             _canvas.gameObject.SetActive(false);
             
             _audioSource = GetComponent<AudioSource>();
+            
+            var o = new GameObject("SFX");
+            o.transform.SetParent(transform);
+            o.transform.localPosition = Vector3.zero;
+            
+            _audioSources = new AudioSource[MaxAudioSources];
+            
+            for (int i = 0; i < MaxAudioSources; i++)
+            {
+                var source = Instantiate(Locator.Audio.SystemSourcePrefab, o.transform);
+                source.transform.localPosition = Vector3.zero;
+                source.name = $"Channel_{i}";
+                _audioSources[i] = source;
+            }
         }
         
         public virtual void OpenMenu()
@@ -56,6 +74,11 @@ namespace SaturdaySimulator
             
             _audioSource.clip = clip;
             _audioSource.Play();
+        }
+
+        protected void PlaySound(AudioData audioData)
+        {
+            AudioHelper.PlaySound(audioData, _audioSources);
         }
     }
 }

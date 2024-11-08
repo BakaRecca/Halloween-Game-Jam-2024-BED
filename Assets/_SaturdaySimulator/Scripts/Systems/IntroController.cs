@@ -72,9 +72,8 @@ namespace SaturdaySimulator
         
             _descriptionInY = _gameDescriptionLabel.anchoredPosition.y;
             _descriptionOutY = _gameDescriptionLabel.sizeDelta.y * SizeMarginScale;
-
-            _startAction.Enable();
-            _startAction.performed += PressStart;
+            
+            EventSystem.current.sendNavigationEvents = false;
         
             _isInitialized = true;
             
@@ -132,7 +131,7 @@ namespace SaturdaySimulator
 
         // private float _inTime;
     
-        private async void FadeOut()
+        private void FadeOut()
         {
             // Debug.Log($"{name} - Fade Out");
             
@@ -167,6 +166,8 @@ namespace SaturdaySimulator
         {
             _startAction.performed += PressStart;
             _startAction.Enable();
+            
+            EventSystem.current.sendNavigationEvents = true;
             
             _tweener?.Kill();
             _colorTweener?.Kill();

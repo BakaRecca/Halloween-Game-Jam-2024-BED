@@ -1,9 +1,7 @@
-using Baka.Utilities;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using Vector2 = UnityEngine.Vector2;
+using Baka.Utilities;
 
 namespace SaturdaySimulator
 {
@@ -29,6 +27,32 @@ namespace SaturdaySimulator
         [Header("TV")]
         [SerializeField] private Animator _tvAnimator;
         private static readonly int TVChannelIndex = Animator.StringToHash("Channel");
+
+        private const int _maxChannels = 5;
+        [SerializeField, ReadOnly] private int[] _channels;
+        [SerializeField, ReadOnly] private int _watchIndex;
+        [SerializeField, ReadOnly] private int _cartoonIndex;
+        
+        [Header("Settings")]
+        [SerializeField] private float _minSwitchTime = 2f;
+        [SerializeField] private float _maxSwitchTime = 4f;
+        [SerializeField] private float _happyIncreasedValue = 10f;
+        [SerializeField] private float _happyDecreasedValue = 2.5f;
+
+        private float _switchTime;
+        
+        [Header("DEBUG")]
+        [SerializeField, ReadOnly] private int _currentWatchingChannelIndex;
+        [SerializeField, ReadOnly] private ChannelType _currentChannelType;
+        
+        private enum ChannelType
+        {
+            Test,
+            Static,
+            Ad,
+            News,
+            Cartoon
+        }
         
         #endregion
 
@@ -48,22 +72,7 @@ namespace SaturdaySimulator
 
             _channels = new int[_maxChannels];
 
-            for (int i = 0; i < _maxChannels; i++)
-            {
-                _channels[i] = i;
-            }
-            
-            _channels.Shuffle();
-            
-            for (int i = 0; i < _maxChannels; i++)
-            {
-                if (_channels[i] == (int)ChannelType.Cartoon)
-                {
-                    _cartoonIndex = i;
-
-                    return;
-                }
-            }
+            SetupTVChannels();
         }
 
         private void OnDestroy()
@@ -89,7 +98,6 @@ namespace SaturdaySimulator
         {
             if (state != GameManager.GameState.Playing)
             {
-                // Stop playing (Input)
                 _remoteAction.performed -= OnRemoteAction;
                 _remoteAction.Disable();
                 enabled = false;
@@ -109,29 +117,70 @@ namespace SaturdaySimulator
 
         #endregion
 
-        #region Logic
+        #region Initialize
 
-        private enum ChannelType
+        private void SetupTVChannels()
         {
-            Test,
-            Static,
-            Ad,
-            News,
-            Cartoon
+            // Initialize TV-Channel ID's
+            for (int i = 0; i < _maxChannels; i++)
+                _channels[i] = i;
+            
+            _channels.Shuffle();
+            
+            // Find Cartoon Index
+            for (int i = 0; i < _maxChannels; i++)
+            {
+                if (_channels[i] != (int)ChannelType.Cartoon)
+                    continue;
+                
+                _cartoonIndex = i;
+                return;
+            }
         }
 
-        private int _maxChannels = 5;
-        [SerializeField, ReadOnly] private int _cartoonIndex;
-        [SerializeField, ReadOnly] private int _currentWatchingChannel;
-        [SerializeField, ReadOnly] private int _watchIndex;
-        [SerializeField, ReadOnly] private ChannelType _currentChannelType;
+        #endregion
+        
+        #region Logic
+        
+        private void GameLoop()
+        {
+            if (Input.GetKeyDown(KeyCode.C))
+                SwitchCartoon();
+            
+            CheckSwitchTime();
+            UpdateMeter();
+            UpdateTV();
+        }
 
-        [SerializeField] private float _minSwitchTime;
-        [SerializeField] private float _maxSwitchTime;
+        #region Time Variables
+        
+        private float NewSwitchTime() => Random.Range(_minSwitchTime, _maxSwitchTime);
 
-        [SerializeField, ReadOnly] private float _switchTime;
+        private float SWITCH_TIME_STAMP;
+        private float NEXT_SWITCH_TIME;
+        private float CURRENT_TIME => Time.time;
+        private bool IsTimeToSwitch => SWITCH_TIME_STAMP + NEXT_SWITCH_TIME - CURRENT_TIME <= 0f;
+        
+        #endregion
 
-        [SerializeField, ReadOnly] private int[] _channels;
+        private void CheckSwitchTime()
+        {
+            if (!IsTimeToSwitch) 
+                return;
+
+            SWITCH_TIME_STAMP = CURRENT_TIME;
+            NEXT_SWITCH_TIME = NewSwitchTime();
+            
+            SwitchCartoon();
+        }
+
+        private void SwitchCartoon()
+        {
+            int prevCartoonChannel = _cartoonIndex;
+            _cartoonIndex = GetNewCartoonChannel();
+            
+            _channels.Swap(prevCartoonChannel, _cartoonIndex);
+        }
         
         private int GetNewCartoonChannel()
         {
@@ -144,84 +193,30 @@ namespace SaturdaySimulator
 
             return cartoonIndex;
         }
-
-        private float NewSwitchTime() => Random.Range(_minSwitchTime, _maxSwitchTime);
-
-        private float SWITCH_TIME_STAMP;
-        private float NEXT_SWITCH_TIME;
-        private float CURRENT_TIME => Time.time;
-        private bool IsTimeToSwitch => SWITCH_TIME_STAMP + NEXT_SWITCH_TIME - CURRENT_TIME <= 0f;
-
-        private void CheckSwitchTime()
-        {
-            if (!IsTimeToSwitch) 
-                return;
-
-            SWITCH_TIME_STAMP = CURRENT_TIME;
-            NEXT_SWITCH_TIME = NewSwitchTime();
-            
-            SwitchCartoon();
-            
-            // if (Time.time )
-            /*
-             * TID
-             * TID + Duration
-             * SWITCH_TIME_STAMP + NEXT_SWITCH_TIME - CURRENT_TIME(Time.time) <= 0f;
-             */
-        }
         
-        [ContextMenu("Cartoon Switch")]
-        public void SwitchCartoon()
+        private void UpdateMeter()
         {
-            int prevCartoonChannel = _cartoonIndex;
-            _cartoonIndex = GetNewCartoonChannel();
-         
-            Debug.Log($"Switching cartoon - prevIndex: {prevCartoonChannel}, newIndex: {_cartoonIndex}");
+            if (_watchIndex == _cartoonIndex)
+                _satisfactionValue += _happyIncreasedValue * Time.deltaTime;
+            else
+                _satisfactionValue -= _happyDecreasedValue * Time.deltaTime;
             
-            _channels.Swap(prevCartoonChannel, _cartoonIndex);
+            _satisfactionValue = Mathf.Clamp(_satisfactionValue, 0f, 100f);
+        }
+
+        private void UpdateTV()
+        {
+            _tvAnimator.SetInteger(TVChannelIndex, _channels[_watchIndex]);
+            
+            // DEBUG
+            _currentWatchingChannelIndex = _channels[_watchIndex];
+            _currentChannelType = (ChannelType)_currentWatchingChannelIndex;
         }
         
         private void ChangeTVChannel()
         {
             _remoteAnimator.SetTrigger(PressedTriggerIndex);
             _watchIndex = (_watchIndex + 1) % _maxChannels;
-            // _currentWatchingChannel = (_currentWatchingChannel + 1) % _maxChannels;
-            
-            // // Show channel
-            // _tvAnimator.SetInteger(TVChannelIndex, _currentWatchingChannel);
-        }
-
-        [SerializeField] private float _happyIncreasedValue = 1f;
-        [SerializeField] private float _happyDecreasedValue = 0.25f;
-
-        private void UpdateMeter()
-        {
-            if (_watchIndex == _cartoonIndex)
-            {
-                Debug.Log($"CARTOON!: {(ChannelType)_watchIndex} {_cartoonIndex}, _currentWatchingChannelIndex: {_watchIndex}");
-                _satisfactionValue += _happyIncreasedValue * Time.deltaTime;
-                // Debug.Break();
-            }
-            else
-            {
-                _satisfactionValue -= _happyDecreasedValue * Time.deltaTime;
-            }
-            
-            _satisfactionValue = Mathf.Clamp(_satisfactionValue, 0f, 100f);
-        }
-
-        private void GameLoop()
-        {
-            if (Input.GetKeyDown(KeyCode.C))
-                SwitchCartoon();
-            
-            CheckSwitchTime();
-            UpdateMeter();
-            
-            // Show channel
-            _tvAnimator.SetInteger(TVChannelIndex, _channels[_watchIndex]);
-            _currentWatchingChannel = _channels[_watchIndex];
-            _currentChannelType = (ChannelType)_currentWatchingChannel;
         }
 
         private void UpdateUI()
@@ -238,9 +233,7 @@ namespace SaturdaySimulator
         {
             if (_satisfactionValue < 100f)
                 return;
-            //
-            // PlayerSave.BonusCoins = _coinsCollected;
-            //
+            
             Locator.Game.ChangeState(GameManager.GameState.Result);
         }
 
