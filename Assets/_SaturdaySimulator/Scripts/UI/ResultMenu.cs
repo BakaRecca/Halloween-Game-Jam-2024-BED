@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Threading.Tasks;
 using DG.Tweening;
 using TMPro;
@@ -73,19 +74,37 @@ namespace SaturdaySimulator
             
             base.OpenMenu();
 
-            await AnimateValues();
+#if PLATFORM_WEBGL
+            StartCoroutine(OpenMenuRoutine());
+#else
+            OpenMenuAsync();
+#endif
+        }
+        
+        public async void OpenMenuAsync()
+        {
+            // Debug.Log($"{name} - Opening Menu");
+            
+            await AnimateValuesAsync();
             
             EventSystem.current.SetSelectedGameObject(_firstSelected.gameObject);
             
             await Task.Yield();
         }
 
-        private async Task AnimateValues()
+        private IEnumerator OpenMenuRoutine()
+        {
+            yield return AnimateValuesRoutine();
+            
+            EventSystem.current.SetSelectedGameObject(_firstSelected.gameObject);
+
+            yield return null;
+        }
+
+        private async Task AnimateValuesAsync()
         {
             int timeBonus = CalculateBonusCoins(Locator.Game.Timer);
             
-            // TODO: Make cool tween counter with values
-
             const int zero = 0;
             
             _timeText.text = Locator.Game.TimeTextFormated;
@@ -94,10 +113,12 @@ namespace SaturdaySimulator
             _coinBonusText.text = zero.ToString(PlayerSave.BonusCoins > 9 ? "00" : "0");
             _coinsTotalText.text = PlayerSave.Coins.ToString();
             
-            await AnimateValue(0, timeBonus, 0.5f, _timeBonusText, _bonusLevels * _bonusPerLevel > 9 ? "00" : "0", CalculateBonusCoins(0));
-            await AnimateValue(0, PlayerSave.BonusCoins, 0.5f, _coinBonusText, PlayerSave.BonusCoins > 9 ? "00" : "0", CoinManager.MaxAmountOfCoins);
-            await AnimateValue(PlayerSave.Coins, PlayerSave.Coins + PlayerSave.BonusCoins + timeBonus, 0.5f, _coinsTotalText, "");
-
+            DOTween.KillAll();
+            
+            await AnimateValueAsync(0, timeBonus, 0.5f, _timeBonusText, _bonusLevels * _bonusPerLevel > 9 ? "00" : "0", CalculateBonusCoins(0));
+            await AnimateValueAsync(0, PlayerSave.BonusCoins, 0.5f, _coinBonusText, PlayerSave.BonusCoins > 9 ? "00" : "0", CoinManager.MaxAmountOfCoins);
+            await AnimateValueAsync(PlayerSave.Coins, PlayerSave.Coins + PlayerSave.BonusCoins + timeBonus, 0.5f, _coinsTotalText, "");
+            
             if (timeBonus >= CalculateBonusCoins(0))
                 _timeBonusText.color = _maxColor;
             _timeBonusText.text = timeBonus.ToString(_bonusLevels * _bonusPerLevel > 9 ? "00" : "0");
@@ -112,8 +133,65 @@ namespace SaturdaySimulator
             
             PlayerSave.BonusCoins = 0;
         }
+        
+        private IEnumerator AnimateValuesRoutine()
+        {
+            int timeBonus = CalculateBonusCoins(Locator.Game.Timer);
 
-        private async Task AnimateValue(float from, float to, float duration, TextMeshProUGUI label, string format, int maxReached = int.MaxValue)
+            const int zero = 0;
+            
+            _timeText.text = Locator.Game.TimeTextFormated;
+            
+            _timeBonusText.text = zero.ToString(_bonusLevels * _bonusPerLevel > 9 ? "00" : "0");
+            _coinBonusText.text = zero.ToString(PlayerSave.BonusCoins > 9 ? "00" : "0");
+            _coinsTotalText.text = PlayerSave.Coins.ToString();
+            
+            yield return AnimateValueRoutine(0, timeBonus, 0.5f, _timeBonusText, _bonusLevels * _bonusPerLevel > 9 ? "00" : "0", CalculateBonusCoins(0));
+            yield return AnimateValueRoutine(0, PlayerSave.BonusCoins, 0.5f, _coinBonusText, PlayerSave.BonusCoins > 9 ? "00" : "0", CoinManager.MaxAmountOfCoins);
+            yield return AnimateValueRoutine(PlayerSave.Coins, PlayerSave.Coins + PlayerSave.BonusCoins + timeBonus, 0.5f, _coinsTotalText, "");
+            
+            if (timeBonus >= CalculateBonusCoins(0))
+                _timeBonusText.color = _maxColor;
+            _timeBonusText.text = timeBonus.ToString(_bonusLevels * _bonusPerLevel > 9 ? "00" : "0");
+            
+            if (PlayerSave.BonusCoins >= CoinManager.MaxAmountOfCoins)
+                _coinBonusText.color = _maxColor;
+            _coinBonusText.text = PlayerSave.BonusCoins.ToString(PlayerSave.BonusCoins > 9 ? "00" : "0");
+            
+            PlayerSave.Coins += PlayerSave.BonusCoins + timeBonus;
+            
+            _coinsTotalText.text = PlayerSave.Coins.ToString();
+            
+            PlayerSave.BonusCoins = 0;
+        }
+        
+        private IEnumerator AnimateValueRoutine(float from, float to, float duration, TextMeshProUGUI label, string format, int maxReached = int.MaxValue)
+        {
+            float timer = Time.unscaledTime + duration;
+            float timePercent = 0f;
+            
+            int counter;
+
+            int times = Mathf.FloorToInt(to - from);
+            int delay = Mathf.FloorToInt(duration / times);
+            
+            while (timePercent < 1f)
+            {
+                yield return new WaitForSeconds(delay);
+                PlaySound(_counterSound);
+
+                timePercent = 1f - Mathf.Clamp01((timer - Time.unscaledTime) / duration);
+                
+                counter = Mathf.FloorToInt(Mathf.Lerp(from, to, timePercent));
+                
+                if (counter >= maxReached)
+                    label.color = _maxColor;
+                
+                label.text = counter.ToString(format);
+            }
+        }
+
+        private async Task AnimateValueAsync(float from, float to, float duration, TextMeshProUGUI label, string format, int maxReached = int.MaxValue)
         {
             float timer = Time.unscaledTime + duration;
             float timePercent = 0f;
@@ -126,7 +204,6 @@ namespace SaturdaySimulator
             while (timePercent < 1f)
             {
                 await Task.Delay(delay);
-                
                 PlaySound(_counterSound);
 
                 timePercent = 1f - Mathf.Clamp01((timer - Time.unscaledTime) / duration);
