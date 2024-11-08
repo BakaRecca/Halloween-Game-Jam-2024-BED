@@ -47,7 +47,7 @@ namespace SaturdaySimulator
             
             DontDestroyOnLoad(gameObject);
             
-            _canvasGroup = GetComponentInChildren<CanvasGroup>();
+            _canvasGroup = GetComponentInChildren<CanvasGroup>(true);
             
             Locator.ProvideSceneLoader(this);
         }
