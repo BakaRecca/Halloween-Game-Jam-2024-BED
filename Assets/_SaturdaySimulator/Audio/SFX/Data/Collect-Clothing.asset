@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: Collect-Clothing
   m_EditorClassIdentifier: 
   clips:
-  - {fileID: 8300000, guid: 7ce1b46a7a0c040d888c8fe21726e5e3, type: 3}
+  - {fileID: 8300000, guid: b5a78f6852d2d40c5ad896ad66ef8eb6, type: 3}
+  - {fileID: 8300000, guid: 45246889476e24c0aa99e09e6c9f638c, type: 3}
+  - {fileID: 8300000, guid: e6b99692f427e4a9989f55f2e9ee6928, type: 3}
   volume: 1
   randomizePitch: 0
   pitch: 1

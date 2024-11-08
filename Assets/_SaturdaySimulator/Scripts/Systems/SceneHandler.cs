@@ -11,7 +11,9 @@ namespace SaturdaySimulator
     public enum SceneType
     {
         MainMenu = 0,
-        Game1_GetDressed = 1
+        Game1_GetDressed = 1,
+        Game3_BreakfastTime = 2,
+        Game7_TreeClimbing = 3
     }
     
     public class SceneHandler : MonoBehaviour

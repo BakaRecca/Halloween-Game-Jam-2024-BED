@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/_SaturdaySimulator/Scenes/Game01-Get_Dressed.unity
     guid: 6eb254bb5d8a949aaac955812b4e46bd
   - enabled: 1
+    path: Assets/_SaturdaySimulator/Scenes/Game03-Breakfast_Time.unity
+    guid: 9bbbceaac638f451a8ea591a1dddaa1f
+  - enabled: 1
     path: Assets/_SaturdaySimulator/Scenes/Game07-Tree_Climbing.unity
     guid: 047ece86f29ba4af09a0f78cb818f832
   m_configObjects:

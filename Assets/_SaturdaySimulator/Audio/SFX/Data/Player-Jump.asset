@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Player-Jump
   m_EditorClassIdentifier: 
   clips:
-  - {fileID: 8300000, guid: 3aa5fc56e85994a41884f6a44acc41de, type: 3}
-  - {fileID: 8300000, guid: 8dcc5f12c860240c4b0031e1df0ceb7a, type: 3}
-  - {fileID: 8300000, guid: 0d5dbe0f6d9394eff850e5c4b79a6ffb, type: 3}
-  - {fileID: 8300000, guid: 64e386c07431748a581f7f6eb2364be6, type: 3}
-  - {fileID: 8300000, guid: 99b991cb10fc14754a4ccb5f009bd0c0, type: 3}
+  - {fileID: 8300000, guid: f3d7095985ae74e4ab0507fe7cb0568a, type: 3}
+  - {fileID: 8300000, guid: d3f3fe6bb70a34de58bb5f4203204525, type: 3}
+  - {fileID: 8300000, guid: da1ca1bcff2c744458ca76318b9a886c, type: 3}
+  - {fileID: 8300000, guid: f2ba3967275504027ae22b9acb0258e4, type: 3}
+  - {fileID: 8300000, guid: ca66cfbb0aeca4f4bb4163cf2f879e94, type: 3}
   volume: 1
   randomizePitch: 1
   pitch: 1

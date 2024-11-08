@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: Collect-Coin
   m_EditorClassIdentifier: 
   clips:
-  - {fileID: 8300000, guid: 7462f6958e81540c7b711c2be9f59ae3, type: 3}
+  - {fileID: 8300000, guid: 2acf9f92dea89407a9d80dac4afc8457, type: 3}
+  - {fileID: 8300000, guid: 0eea8b7391cc54e93a1871f34de3fdb5, type: 3}
+  - {fileID: 8300000, guid: 4a34aa67de2bc4ad085a785f10205893, type: 3}
+  - {fileID: 8300000, guid: 5dd45159954744ea79cf667595c82186, type: 3}
+  - {fileID: 8300000, guid: ce38e44efa12a454db0bf023dc1b7af0, type: 3}
   volume: 1
   randomizePitch: 0
   pitch: 1
