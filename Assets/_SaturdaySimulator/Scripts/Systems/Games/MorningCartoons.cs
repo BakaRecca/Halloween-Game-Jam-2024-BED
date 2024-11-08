@@ -5,7 +5,7 @@ using Baka.Utilities;
 
 namespace SaturdaySimulator
 {
-    public class BreakfastTime : MonoBehaviour
+    public class MorningCartoons : MonoBehaviour
     {
         #region Variables
         

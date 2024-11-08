@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -32,3 +33,4 @@ namespace SaturdaySimulator
         }
     }
 }
+#endif

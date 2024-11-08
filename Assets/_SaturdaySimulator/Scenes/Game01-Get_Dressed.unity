@@ -3516,9 +3516,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0
-    width: 1
-    height: 1
+    y: 0.3013889
+    width: 0.31875
+    height: 0.25
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -5850,63 +5850,6 @@ Transform:
   - {fileID: 763344339}
   m_Father: {fileID: 82844307}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &289392991074408985
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2931494091142721478, guid: b29f9876067e2405a8c1a31ccaf5e52b, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2931494091142721478, guid: b29f9876067e2405a8c1a31ccaf5e52b, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2931494091142721478, guid: b29f9876067e2405a8c1a31ccaf5e52b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2931494091142721478, guid: b29f9876067e2405a8c1a31ccaf5e52b, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2931494091142721478, guid: b29f9876067e2405a8c1a31ccaf5e52b, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2931494091142721478, guid: b29f9876067e2405a8c1a31ccaf5e52b, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2931494091142721478, guid: b29f9876067e2405a8c1a31ccaf5e52b, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2931494091142721478, guid: b29f9876067e2405a8c1a31ccaf5e52b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2931494091142721478, guid: b29f9876067e2405a8c1a31ccaf5e52b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2931494091142721478, guid: b29f9876067e2405a8c1a31ccaf5e52b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4980537803592228237, guid: b29f9876067e2405a8c1a31ccaf5e52b, type: 3}
-      propertyPath: m_Name
-      value: SystemAudioSource
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: b29f9876067e2405a8c1a31ccaf5e52b, type: 3}
 --- !u!1001 &1261016224193392564
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6702,10 +6645,66 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 924806457}
     m_Modifications:
+    - target: {fileID: 794211262842977511, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 794211262842977511, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 794211262842977511, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1250527569372458737, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: ad3c2d0ba01464e12952d35a5ee4776d, type: 3}
+    - target: {fileID: 1765224756501785563, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1909465755032745243, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1220702151}
+    - target: {fileID: 2172881411380176510, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 128
+      objectReference: {fileID: 0}
+    - target: {fileID: 2172881411380176510, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 32
+      objectReference: {fileID: 0}
+    - target: {fileID: 2206787635518888620, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2206787635518888620, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2206787635518888620, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2206787635518888620, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2206787635518888620, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2206787635518888620, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2206787635518888620, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5970777695035861662, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -7462,4 +7461,3 @@ SceneRoots:
   - {fileID: 1247300279}
   - {fileID: 924806457}
   - {fileID: 1536850444}
-  - {fileID: 289392991074408985}

@@ -953,9 +953,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0
-    width: 1
-    height: 1
+    y: 0.3013889
+    width: 0.31875
+    height: 0.25
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -2118,6 +2118,10 @@ PrefabInstance:
       value: -40.025
       objectReference: {fileID: 0}
     - target: {fileID: 6117690455685604911, guid: 8935d6837e12247fd9ab1fdc40395dd2, type: 3}
+      propertyPath: _nextScene
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6117690455685604911, guid: 8935d6837e12247fd9ab1fdc40395dd2, type: 3}
       propertyPath: _bonusLevels
       value: 20
       objectReference: {fileID: 0}
@@ -2270,10 +2274,10 @@ PrefabInstance:
     - target: {fileID: 1250527569372458737, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 1088483616609811313, guid: 3031e52b5533d8045ae4460eece8d17d, type: 3}
+      objectReference: {fileID: 21300000, guid: 2121f1fd31f594e11b05dfefb502cd91, type: 3}
     - target: {fileID: 1765224756501785563, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1909465755032745243, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
       propertyPath: m_Camera
@@ -2281,7 +2285,11 @@ PrefabInstance:
       objectReference: {fileID: 1220702151}
     - target: {fileID: 2172881411380176510, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 97
+      value: 128
+      objectReference: {fileID: 0}
+    - target: {fileID: 2172881411380176510, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 32
       objectReference: {fileID: 0}
     - target: {fileID: 2206787635518888620, guid: 549d13ea041c6403fa981f83b8eb473a, type: 3}
       propertyPath: m_AnchorMax.y

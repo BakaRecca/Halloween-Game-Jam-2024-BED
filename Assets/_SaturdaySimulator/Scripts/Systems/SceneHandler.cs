@@ -12,7 +12,7 @@ namespace SaturdaySimulator
     {
         MainMenu = 0,
         Game1_GetDressed = 1,
-        Game3_BreakfastTime = 2,
+        Game3_MorningCartoons = 2,
         Game7_TreeClimbing = 3
     }
     
