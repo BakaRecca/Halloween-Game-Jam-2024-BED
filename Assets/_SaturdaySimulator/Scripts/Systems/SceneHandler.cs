@@ -13,7 +13,8 @@ namespace SaturdaySimulator
         MainMenu = 0,
         Game1_GetDressed = 1,
         Game3_MorningCartoons = 2,
-        Game7_TreeClimbing = 3
+        Game7_TreeClimbing = 3,
+        Gatcha = 4
     }
     
     public class SceneHandler : MonoBehaviour

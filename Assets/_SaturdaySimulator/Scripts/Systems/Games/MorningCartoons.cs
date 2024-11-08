@@ -56,7 +56,6 @@ namespace SaturdaySimulator
         
         #endregion
 
-
         #region Unity Event Functions
         
         private void Awake()

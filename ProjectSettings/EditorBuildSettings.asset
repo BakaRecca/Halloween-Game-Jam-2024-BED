@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_SaturdaySimulator/Scenes/Game07-Tree_Climbing.unity
     guid: 047ece86f29ba4af09a0f78cb818f832
+  - enabled: 1
+    path: Assets/_SaturdaySimulator/Scenes/Gatcha-Pon.unity
+    guid: 3337046ea6aa84116813f5adcad50e10
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: d2502e6f840ec4be2bb8232eaebb91c3, type: 3}
   m_UseUCBPForAssetBundles: 0
