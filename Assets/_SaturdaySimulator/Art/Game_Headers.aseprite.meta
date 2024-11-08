@@ -284,6 +284,15 @@ ScriptedImporter:
         width: 111
         height: 16
       spriteId: 997b3343c847c6b4ea37c6e0fd411ed0
+    - name: Frame_3
+      frameIndex: 3
+      additiveSortOrder: 0
+      cellRect:
+        x: 22
+        y: 7
+        width: 84
+        height: 16
+      spriteId: dcd4ea763332e1347b8702686c1f53e6
     linkedCells: []
     parentIndex: -1
   platformSettings:
