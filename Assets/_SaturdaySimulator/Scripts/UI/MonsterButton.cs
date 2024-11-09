@@ -17,6 +17,9 @@ namespace SaturdaySimulator
 
         private void Start()
         {
+            if (_monsterData.Index == 0)
+                return;
+            
             if (PlayerSave.Monsters[_monsterData.Index-1] == 1)
             {
                 _buttonLabel.SetText(_monsterData.MonsterName);
@@ -29,7 +32,10 @@ namespace SaturdaySimulator
 
         public void ShowCard()
         {
-            CollectionMenu.Instance.ShowCard(_monsterData.IsAvailable ? _monsterData.MonsterSprite : null);
+            if (_monsterData.Index == 0)
+                CollectionMenu.Instance.ShowCard(_monsterData.MonsterSprite);
+            else
+                CollectionMenu.Instance.ShowCard(_monsterData.IsAvailable ? _monsterData.MonsterSprite : null);
         }
     }
 }
