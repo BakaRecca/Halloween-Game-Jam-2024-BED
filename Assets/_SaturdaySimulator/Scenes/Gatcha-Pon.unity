@@ -871,6 +871,7 @@ Transform:
   - {fileID: 239170043}
   - {fileID: 70773405}
   - {fileID: 554464113}
+  - {fileID: 941479305}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &924806456
@@ -941,6 +942,93 @@ Transform:
   m_Children: []
   m_Father: {fileID: 239170043}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &941479304
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 941479305}
+  - component: {fileID: 941479306}
+  m_Layer: 0
+  m_Name: CARD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &941479305
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 941479304}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 843366931}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &941479306
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 941479304}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 1474988965
+  m_SortingLayer: 7
+  m_SortingOrder: 9009
+  m_Sprite: {fileID: 21300000, guid: e45183f1a682bd441a09ec9455555e45, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 80, y: 96}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
 --- !u!1001 &1049584030
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1304,9 +1392,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0.3013889
-    width: 0.31875
-    height: 0.25
+    y: 0
+    width: 1
+    height: 1
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -1601,6 +1689,17 @@ MonoBehaviour:
   _black: {fileID: 48195241}
   _coin: {fileID: 1276380338}
   _crankActionReference: {fileID: 5741491138832711059, guid: d2502e6f840ec4be2bb8232eaebb91c3, type: 3}
+  _card: {fileID: 941479306}
+  _monsters:
+  - {fileID: 11400000, guid: 0e0462864f0b9470799d5136aaae2d55, type: 2}
+  - {fileID: 11400000, guid: 8695cb577480642a5b927311dc342560, type: 2}
+  - {fileID: 11400000, guid: 865c8380aa06149aba9549e5e827b1b4, type: 2}
+  - {fileID: 11400000, guid: 9288e0bb05b43492b8db91ae268a5774, type: 2}
+  - {fileID: 11400000, guid: 9ec30ea81561d45e98ca441601ac1218, type: 2}
+  - {fileID: 11400000, guid: 29fcaf7b9d13742f6bcbe9bb96568d46, type: 2}
+  - {fileID: 11400000, guid: e704765cf05764b14874911619532096, type: 2}
+  - {fileID: 11400000, guid: 3ebfc9c5de6a94370bd6ce8a625a6b81, type: 2}
+  - {fileID: 11400000, guid: e12168832a7c64f7cbcdb5e77c04fed0, type: 2}
   coinDuration: 0.5
   coinEase: 30
   capsuleSmallDuration: 0.5
@@ -1610,6 +1709,7 @@ MonoBehaviour:
   fadeDuration: 1
   fadeBlackEase: 4
   endDuration: 6
+  _scaleDuration: 1
 --- !u!1 &1719127844
 GameObject:
   m_ObjectHideFlags: 0

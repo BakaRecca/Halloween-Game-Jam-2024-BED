@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -10,7 +11,6 @@ namespace SaturdaySimulator
         
         [SerializeField] private InputActionReference _reloadAction;
 
-#if UNITY_EDITOR
         private void Awake()
         {
             if (_instance == null)
@@ -23,10 +23,25 @@ namespace SaturdaySimulator
 
             DontDestroyOnLoad(gameObject);
             
+#if UNITY_EDITOR            
             _reloadAction.ToInputAction().Enable();
             _reloadAction.ToInputAction().performed += _ => ReloadScene();
+#endif
         }
 
+        private void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.C))
+            {
+                PlayerSave.UnlockAll();
+            }
+            else if (Input.GetKeyDown(KeyCode.L))
+            {
+                PlayerSave.LockAll();
+            }
+        }
+
+#if UNITY_EDITOR
         private static void ReloadScene()
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);

@@ -1,4 +1,3 @@
-using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,6 +12,7 @@ namespace SaturdaySimulator
 
         [Header("Menus")]
         [SerializeField] private Menu _settingsMenu;
+        [SerializeField] private Menu _collectionMenu;
     
         [Header("UI Elements")]
         [SerializeField] private RectTransform _titleLabel;
@@ -94,7 +94,9 @@ namespace SaturdaySimulator
         
         private void OnCollectionClicked()
         {
-            Debug.Log("OnCollectionClicked");
+            // Debug.Log("OnCollectionClicked");
+            _collectionMenu.OpenMenu();
+            CloseMenu();
         }
 
         private void OnCreditsClicked()

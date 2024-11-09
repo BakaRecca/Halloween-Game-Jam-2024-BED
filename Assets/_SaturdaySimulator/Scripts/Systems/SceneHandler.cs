@@ -70,6 +70,9 @@ namespace SaturdaySimulator
         
         private void OnApplicationQuit()
         {
+            PlayerSave.Save();
+            PlayerPrefs.Save();
+            
             var killed = DOTween.KillAll();
             // var killed = DOTween.KillAll();
             Debug.Log($"SceneHandler.OnApplicationQuit - Killed: {killed} Tweens");

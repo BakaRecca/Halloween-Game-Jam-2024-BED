@@ -24,7 +24,10 @@ namespace SaturdaySimulator
         
         [Header("References")]
         [SerializeField] private InputActionReference _crankActionReference;
+        [SerializeField] private SpriteRenderer _card;
         private InputAction _crankAction;
+
+        [SerializeField] private MonsterDataSO[] _monsters;
         
         private void Awake()
         {
@@ -37,6 +40,8 @@ namespace SaturdaySimulator
         private void Start()
         {
             // Locator.Game.StateChanged += OnGameStateChanged;
+            
+            _card.transform.localScale = Vector3.zero;
         }
 
         private void OnDestroy()
@@ -49,6 +54,8 @@ namespace SaturdaySimulator
         
         private void OnCrankAction(InputAction.CallbackContext ctx)
         {
+            _crankAction.performed -= OnCrankAction;
+            _crankAction.Disable();
             PutCoin();
         }
 
@@ -158,13 +165,25 @@ namespace SaturdaySimulator
             _capsuleAnimator.SetTrigger(OpenID);
             
             _tweener?.Kill();
-            _tweener = _coin.DOMoveY(0f, 1.0f).SetUpdate(true).SetEase(Ease.Linear).OnComplete(BackToMain);
+            _tweener = _coin.DOMoveY(0f, 1.0f).SetUpdate(true).SetEase(Ease.Linear).OnComplete(ShowCard);
+        }
+
+        [SerializeField] private float _scaleDuration = 1f;
+        
+        private void ShowCard()
+        {
+            Debug.Log("BackToMain");
+            int index = PlayerSave.GetRandomMonster();
+
+            _card.sprite = _monsters[index+1].MonsterSprite;
+            _card.transform.localScale = Vector3.zero;
+            
+            _tweener?.Kill();
+            _tweener = _card.transform.DOScale(1f, _scaleDuration).SetUpdate(true).SetEase(fadeBlackEase).OnComplete(BackToMain);
         }
 
         private void BackToMain()
         {
-            Debug.Log("BackToMain");
-            PlayerSave.GetRandomMonster();
             Locator.Scene.Load(SceneType.MainMenu);
         }
     }
