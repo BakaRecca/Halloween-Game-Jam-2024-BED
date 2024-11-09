@@ -39,6 +39,10 @@ namespace SaturdaySimulator
             {
                 PlayerSave.LockAll();
             }
+            else if (Input.GetKeyDown(KeyCode.T))
+            {
+                PlayerSave.TEST();
+            }
         }
 
 #if UNITY_EDITOR

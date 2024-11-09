@@ -49,13 +49,13 @@ namespace SaturdaySimulator
             }
 
             if (collected >= MaxMonsters)
-                return 0;
+                return Random.Range(0, Monsters.Length);;
 
             int random;
             
             do
             {
-                random = Random.Range(0, Monsters.Length-1);
+                random = Random.Range(0, Monsters.Length);
                 // Debug.Log($"Random index???: {random}");
             } while (Monsters[random] == 1);
             
@@ -96,6 +96,12 @@ namespace SaturdaySimulator
             {
                 Monsters[i] = 0;
             }
+        }
+
+        public static void TEST()
+        {
+            UnlockAll();
+            Monsters[0] = 0;
         }
     }
 }
