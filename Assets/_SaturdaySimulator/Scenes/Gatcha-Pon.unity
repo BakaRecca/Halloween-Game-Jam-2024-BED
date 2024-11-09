@@ -1391,10 +1391,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
+    x: 0.000390625
+    y: 0.73680556
+    width: 0.45234376
+    height: 0.375
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -1710,6 +1710,9 @@ MonoBehaviour:
   fadeBlackEase: 4
   endDuration: 6
   _scaleDuration: 1
+  cardEase: 30
+  _pulseDuration: 2
+  pulseEase: 30
 --- !u!1 &1719127844
 GameObject:
   m_ObjectHideFlags: 0

@@ -112,7 +112,7 @@ namespace SaturdaySimulator
 
         private void StartCrank()
         {
-            Debug.Log("StartCrank");
+            // Debug.Log("StartCrank");
             _crankAnimator.SetTrigger(CrankID);
             
             _tweener?.Kill();
@@ -125,7 +125,7 @@ namespace SaturdaySimulator
         
         private void SmallCapsule()
         {
-            Debug.Log("SmallCapsule");
+            // Debug.Log("SmallCapsule");
             _tweener?.Kill();
 
             float capsuleX = _capsuleSmall.transform.position.x;
@@ -139,14 +139,14 @@ namespace SaturdaySimulator
 
         private void FadeToBlack()
         {
-            Debug.Log("FadeToBlack");
+            // Debug.Log("FadeToBlack");
             _tweener?.Kill();
             _tweener = _black.DOFade(1f, fadeDuration).SetUpdate(true).SetEase(fadeBlackEase).OnComplete(BigCapsule);
         }
 
         private void BigCapsule()
         {
-            Debug.Log("BigCapsule");
+            // Debug.Log("BigCapsule");
             _crankAnimator.SetTrigger(CrankID);
             
             _tweener?.Kill();
@@ -161,7 +161,7 @@ namespace SaturdaySimulator
         
         private void RevealCapsule()
         {
-            Debug.Log($"RevealCapsule: {endDuration}");
+            // Debug.Log($"RevealCapsule: {endDuration}");
             _capsuleAnimator.SetTrigger(OpenID);
             
             _tweener?.Kill();
@@ -169,17 +169,31 @@ namespace SaturdaySimulator
         }
 
         [SerializeField] private float _scaleDuration = 1f;
+
+        [SerializeField] private Ease cardEase = Ease.OutBounce;
         
         private void ShowCard()
         {
-            Debug.Log("BackToMain");
+            // Debug.Log("BackToMain");
             int index = PlayerSave.GetRandomMonster();
 
             _card.sprite = _monsters[index+1].MonsterSprite;
             _card.transform.localScale = Vector3.zero;
             
             _tweener?.Kill();
-            _tweener = _card.transform.DOScale(1f, _scaleDuration).SetUpdate(true).SetEase(fadeBlackEase).OnComplete(BackToMain);
+            _tweener = _card.transform.DOScale(1f, _scaleDuration).SetUpdate(true).SetEase(cardEase).OnComplete(PulseCard);
+        }
+        
+        [SerializeField] private float _pulseDuration = 1f;
+        [SerializeField] private Ease pulseEase = Ease.OutBounce;
+        
+        private void PulseCard()
+        {
+            // Debug.Log("BackToMain");
+            // _card.transform.localScale = Vector3.zero;
+            
+            _tweener?.Kill();
+            _tweener = _card.transform.DOScale(2f, _pulseDuration).SetUpdate(true).SetEase(pulseEase).OnComplete(BackToMain);
         }
 
         private void BackToMain()
