@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.itch.zone/aW1nLzE4NDk3OTAxLnBuZw%3D%3D/original/XeSx6P.png" alt="Saturday Simulator" width="640">
+  <img src="https://img.itch.zone/aW1nLzE4NDk3OTAxLnBuZw==/original/XeSx6P.png" alt="Saturday Simulator" width="640">
 </p>
 
 <h1 align="center">Saturday Simulator</h1>
@@ -17,7 +17,7 @@ Created by Team Bunk Bed for the [Halloween Game Jam 2024](https://itch.io/jam/h
 ### Get Dressed!
 
 <p align="center">
-  <img src="https://img.itch.zone/aW1nLzE4NTE1MDM1LmdpZg%3D%3D/original/l4AJZP.gif" alt="Collecting clothing and jumping around the bedroom" width="640">
+  <img src="https://img.itch.zone/aW1nLzE4NTE1MDM1LmdpZg==/original/l4AJZP.gif" alt="Collecting clothing and jumping around the bedroom" width="640">
 </p>
 
 Explore the bedroom, jump across furniture and gather your scattered clothes and coins.
@@ -27,7 +27,7 @@ Explore the bedroom, jump across furniture and gather your scattered clothes and
 ### Watch Cartoons!
 
 <p align="center">
-  <img src="https://img.itch.zone/aW1nLzE4NTE1MDQ0LmdpZg%3D%3D/original/l8eWc0.gif" alt="Switching television channels to find cartoons" width="640">
+  <img src="https://img.itch.zone/aW1nLzE4NTE1MDQ0LmdpZg==/original/l8eWc0.gif" alt="Switching television channels to find cartoons" width="640">
 </p>
 
 Switch channels to find cartoons and avoid interruptions such as advertisements and news.
@@ -37,7 +37,7 @@ Switch channels to find cartoons and avoid interruptions such as advertisements 
 ### Tree Climbing!
 
 <p align="center">
-  <img src="https://img.itch.zone/aW1nLzE4NTE1MTE0LmdpZg%3D%3D/original/cZZxM2.gif" alt="Climbing and jumping between tree branches" width="640">
+  <img src="https://img.itch.zone/aW1nLzE4NTE1MTE0LmdpZg==/original/cZZxM2.gif" alt="Climbing and jumping between tree branches" width="640">
 </p>
 
 Climb the tree, leap between branches and retrieve your forgotten cap.
